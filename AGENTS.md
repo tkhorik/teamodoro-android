@@ -25,7 +25,7 @@ Teamodoro for Android is a native Android client (Kotlin 2.1+, Jetpack Compose, 
 
 ## Software factory
 
-Provided by the `factory` plugin (github.com/tkhorik/factory-plugin; install
+The existing plugin workflow is provided by the `factory` plugin (github.com/tkhorik/factory-plugin; install
 with `/plugin marketplace add tkhorik/factory-plugin` then
 `/plugin install factory@tkhorik`). `/factory:factory run` builds every open
 GitHub issue labeled `factory` through intake → spec → build → gate → review →
@@ -33,6 +33,10 @@ approve, one PR per issue. State is in `factory/jobs/` (gitignored);
 `factory-job` is its only writer. This repo's part: `factory/checks.sh` (the
 gate), `factory/config.json` (overrides) and `factory/project.md` (notes the
 agents read). Dashboard: `factory-dashboard`, then open http://localhost:8000/.
+
+For the repository-local Codex workflow, use `$factory run <issue>` (or
+`$factory run` for the queue). See [factory setup](README.md#software-factory).
+It uses `factory/bin/job` and separate state in `factory/native-jobs/`.
 
 Each job works in its own git worktree, a full checkout of the repo at
 `.worktrees/<job-id>` (gitignored). A tool run from the repo root that doesn't

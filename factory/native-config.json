@@ -1,0 +1,19 @@
+{
+  "concurrency": 3,
+  "max_rounds": 3,
+  "merge_method": "merge",
+  "labels": {
+    "queue": "factory",
+    "needs_info": "factory:needs-info",
+    "needs_human": "factory:needs-human"
+  },
+  "routing": {
+    "low": {"code": "gpt-6.1-terra"},
+    "medium": {"code": "gpt-6.2-sol"},
+    "high": {"code": "gpt-6.2-sol"}
+  },
+  "surface_reviewers": {
+    "ui": {"ux": "gpt-6.2-sol", "ui": "gpt-6.1-terra"},
+    "security": {"security": "gpt-6.2-astra"}
+  }
+}
