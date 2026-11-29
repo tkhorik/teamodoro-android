@@ -36,4 +36,12 @@
     <string name="notification_break_start_text">Начался 5-минутный перерыв</string>
     <string name="focus_tick_label">Тиканье во время фокуса</string>
     <string name="focus_tick_description">Звук тиканья во время фокуса: тихо тикает каждую секунду, пока включены уведомления о фазах</string>
+    <string name="working_hours">Рабочее время</string>
+    <string name="hours_unrestricted">В любое время</string>
+    <string name="hours_enable">Ограничить время звучания</string>
+    <string name="hours_description">Сигналы начала и конца фокусировки и тиканье будут слышны только в выбранные дни и часы.</string>
+    <string name="hours_start">Начало</string>
+    <string name="hours_end">Конец</string>
+    <string name="hours_empty">При таком расписании звуков не будет.</string>
+    <string name="hours_overnight">Заканчивается на следующий день.</string>
 </resources>

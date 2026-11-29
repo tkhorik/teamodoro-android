@@ -6,6 +6,7 @@ import com.teamodoro.data.CustomSoundResolver
 import com.teamodoro.data.SoundEvent
 import com.teamodoro.data.SoundPreferences
 import com.teamodoro.data.TransitionSound
+import com.teamodoro.domain.SoundSchedule
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
@@ -62,6 +63,14 @@ class SoundSettingsViewModel @Inject constructor(
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = soundPreferences.isFocusTickEnabled(),
         )
+
+    val schedule = soundPreferences.scheduleFlow.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = soundPreferences.getSchedule(),
+    )
+
+    fun setSchedule(schedule: SoundSchedule) = soundPreferences.setSchedule(schedule)
 
     fun setFocusTickEnabled(enabled: Boolean) {
         soundPreferences.setFocusTickEnabled(enabled)
