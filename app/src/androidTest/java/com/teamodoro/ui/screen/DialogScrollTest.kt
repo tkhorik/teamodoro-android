@@ -13,6 +13,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.teamodoro.R
 import com.teamodoro.data.TransitionSound
+import com.teamodoro.domain.SoundSchedule
 import com.teamodoro.locale.LocaleManager.AppLanguage
 import com.teamodoro.ui.SoundChoiceUi
 import com.teamodoro.ui.SoundSettingsState
@@ -36,6 +37,8 @@ class DialogScrollTest {
         compose.setContent {
             SettingsDialog(
                 state = SoundSettingsState(focusStart = sound),
+                schedule = SoundSchedule(),
+                onScheduleChange = {},
                 currentLanguageTag = null,
                 supportedLanguages = emptyList(),
                 onSoundSelected = { _, _ -> },

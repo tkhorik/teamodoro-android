@@ -36,6 +36,7 @@ import com.teamodoro.R
 import com.teamodoro.data.SoundEvent
 import com.teamodoro.data.TransitionSound
 import com.teamodoro.data.TransitionSoundRules
+import com.teamodoro.domain.SoundSchedule
 import com.teamodoro.locale.LocaleManager
 import com.teamodoro.ui.SoundChoiceUi
 import com.teamodoro.ui.SoundSettingsState
@@ -45,6 +46,8 @@ import java.util.Locale
 @Composable
 fun SettingsDialog(
     state: SoundSettingsState,
+    schedule: SoundSchedule,
+    onScheduleChange: (SoundSchedule) -> Unit,
     currentLanguageTag: String?,
     supportedLanguages: List<LocaleManager.AppLanguage>,
     onSoundSelected: (SoundEvent, TransitionSound) -> Unit,
@@ -90,6 +93,12 @@ fun SettingsDialog(
         }
     }
 
+    var showWorkingHours by rememberSaveable { mutableStateOf(false) }
+    if (showWorkingHours) {
+        WorkingHoursDialog(schedule, onScheduleChange, onDismiss = { showWorkingHours = false })
+        return
+    }
+
     val focusStartLabel = stringResource(R.string.sound_focus_start)
     val focusEndLabel = stringResource(R.string.sound_focus_end)
     val languageLabel = stringResource(R.string.settings_language_label)
@@ -115,6 +124,15 @@ fun SettingsDialog(
                     label = focusEndLabel,
                     choice = state.focusEnd,
                     onClick = { launchPicker(SoundEvent.FOCUS_END, focusEndLabel) },
+                )
+                SettingsRow(
+                    label = stringResource(R.string.working_hours),
+                    value = when {
+                        !schedule.enabled -> stringResource(R.string.hours_unrestricted)
+                        schedule.days.isEmpty() || schedule.start == schedule.end -> stringResource(R.string.sound_silent)
+                        else -> stringResource(R.string.hours_range, formatTime(schedule.start), formatTime(schedule.end))
+                    },
+                    onClick = { showWorkingHours = true },
                 )
                 Column(
                     modifier = Modifier
@@ -159,6 +177,11 @@ private fun SoundRow(
         TransitionSound.Silent -> stringResource(R.string.sound_silent)
         is TransitionSound.Custom -> choice.customTitle ?: stringResource(R.string.sound_default)
     }
+    SettingsRow(label, choiceName, onClick)
+}
+
+@Composable
+private fun SettingsRow(label: String, value: String, onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -167,7 +190,7 @@ private fun SoundRow(
     ) {
         Text(text = label, style = MaterialTheme.typography.bodyLarge)
         Text(
-            text = choiceName,
+            text = value,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -191,6 +214,8 @@ private fun SettingsUkrainianLanguagePreview() {
     ) {
         SettingsDialog(
             state = SoundSettingsState(),
+            schedule = SoundSchedule(),
+            onScheduleChange = {},
             currentLanguageTag = "uk",
             supportedLanguages = listOf(LocaleManager.AppLanguage(tag = "uk", displayName = "Українська")),
             onSoundSelected = { _, _ -> },
@@ -209,6 +234,8 @@ private fun SettingsSpanishSystemDefaultPreview() {
     ) {
         SettingsDialog(
             state = SoundSettingsState(),
+            schedule = SoundSchedule(),
+            onScheduleChange = {},
             currentLanguageTag = null,
             supportedLanguages = emptyList(),
             onSoundSelected = { _, _ -> },

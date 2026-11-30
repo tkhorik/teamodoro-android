@@ -36,4 +36,12 @@
     <string name="notification_break_start_text">Pause de 5 minutes commencée</string>
     <string name="focus_tick_label">Tic-tac pendant la concentration</string>
     <string name="focus_tick_description">Tic-tac pendant la concentration : joue un tic discret chaque seconde tant que les notifications de phase sont activées</string>
+    <string name="working_hours">Horaires de travail</string>
+    <string name="hours_unrestricted">À toute heure</string>
+    <string name="hours_enable">Limiter les heures de sonnerie</string>
+    <string name="hours_description">Limiter les sons de début et de fin de concentration ainsi que le tic-tac aux jours et heures choisis.</string>
+    <string name="hours_start">Début</string>
+    <string name="hours_end">Fin</string>
+    <string name="hours_empty">Aucun son ne sera émis avec ces horaires.</string>
+    <string name="hours_overnight">Se termine le lendemain.</string>
 </resources>

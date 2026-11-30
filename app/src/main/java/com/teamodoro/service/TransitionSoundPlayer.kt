@@ -72,6 +72,7 @@ class TransitionSoundPlayer @Inject constructor(
             ?: NotificationManager.IMPORTANCE_NONE,
         interruptionFilter = notificationManager.currentInterruptionFilter,
         ringerMode = audioManager.ringerMode,
+        schedule = soundPreferences.getSchedule(),
     )
 
     private companion object {

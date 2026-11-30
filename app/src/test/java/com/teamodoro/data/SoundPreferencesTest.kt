@@ -1,12 +1,40 @@
 package com.teamodoro.data
 
 import android.content.SharedPreferences
+import com.teamodoro.domain.SoundSchedule
+import java.time.DayOfWeek
+import java.time.LocalTime
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SoundPreferencesTest {
+
+    @Test
+    fun `missing schedule is unrestricted and schedule edits preserve legacy choices`() {
+        val store = FakeSharedPreferences()
+        val writer = SoundPreferences(store)
+        val reader = SoundPreferences(store)
+        assertEquals(SoundSchedule(), reader.getSchedule())
+
+        val custom = TransitionSound.Custom("content://sounds/1")
+        writer.set(SoundEvent.FOCUS_START, TransitionSound.Silent)
+        writer.set(SoundEvent.FOCUS_END, custom)
+        writer.setFocusTickEnabled(true)
+        assertEquals(SoundSchedule(), reader.getSchedule())
+
+        val schedule = SoundSchedule(true, setOf(DayOfWeek.SUNDAY), LocalTime.of(8, 7), LocalTime.of(14, 37))
+        writer.setSchedule(schedule)
+        assertEquals(schedule, SoundPreferences(store).getSchedule())
+        writer.setSchedule(reader.getSchedule().copy(enabled = false))
+        assertEquals(schedule.copy(enabled = false), reader.getSchedule())
+        writer.setSchedule(reader.getSchedule().copy(enabled = true))
+        assertEquals(schedule, reader.getSchedule())
+        assertEquals(TransitionSound.Silent, reader.get(SoundEvent.FOCUS_START))
+        assertEquals(custom, reader.get(SoundEvent.FOCUS_END))
+        assertTrue(reader.isFocusTickEnabled())
+    }
 
     @Test
     fun `focus tick defaults to off`() {

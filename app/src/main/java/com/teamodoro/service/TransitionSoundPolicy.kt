@@ -2,6 +2,8 @@ package com.teamodoro.service
 
 import android.app.NotificationManager
 import android.media.AudioManager
+import com.teamodoro.domain.SoundSchedule
+import java.time.Clock
 
 /**
  * Pure rules for deciding whether the app may play a transition sound itself.
@@ -18,8 +20,11 @@ internal object TransitionSoundPolicy {
         channelImportance: Int,
         interruptionFilter: Int,
         ringerMode: Int,
+        schedule: SoundSchedule,
+        clock: Clock = Clock.systemDefaultZone(),
     ): Boolean = notificationsEnabled &&
         channelImportance >= NotificationManager.IMPORTANCE_DEFAULT &&
         interruptionFilter == NotificationManager.INTERRUPTION_FILTER_ALL &&
-        ringerMode == AudioManager.RINGER_MODE_NORMAL
+        ringerMode == AudioManager.RINGER_MODE_NORMAL &&
+        schedule.allowsSound(clock)
 }

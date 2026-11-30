@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import com.teamodoro.R
 import com.teamodoro.data.SoundEvent
 import com.teamodoro.data.TransitionSound
+import com.teamodoro.domain.SoundSchedule
 import com.teamodoro.domain.TimerPhase
 import com.teamodoro.domain.TimerState
 import com.teamodoro.domain.ThemeMode
@@ -74,6 +75,8 @@ fun TimerScreen(
     themeMode: ThemeMode,
     onThemeToggle: () -> Unit,
     soundSettings: SoundSettingsState,
+    schedule: SoundSchedule,
+    onScheduleChange: (SoundSchedule) -> Unit,
     onSoundSelected: (SoundEvent, TransitionSound) -> Unit,
     focusTickEnabled: Boolean,
     onFocusTickToggle: (Boolean) -> Unit,
@@ -165,6 +168,8 @@ fun TimerScreen(
     if (showSettings) {
         SettingsDialog(
             state = soundSettings,
+            schedule = schedule,
+            onScheduleChange = onScheduleChange,
             currentLanguageTag = currentLanguageTag,
             supportedLanguages = supportedLanguages,
             onSoundSelected = onSoundSelected,
@@ -324,6 +329,8 @@ private fun TimerScreenWorkPreview() {
             themeMode = ThemeMode.LIGHT,
             onThemeToggle = {},
             soundSettings = SoundSettingsState(),
+            schedule = SoundSchedule(),
+            onScheduleChange = {},
             onSoundSelected = { _, _ -> },
             focusTickEnabled = true,
             onFocusTickToggle = {},
@@ -350,6 +357,8 @@ private fun TimerScreenBreakPreview() {
             themeMode = ThemeMode.DARK,
             onThemeToggle = {},
             soundSettings = SoundSettingsState(),
+            schedule = SoundSchedule(),
+            onScheduleChange = {},
             onSoundSelected = { _, _ -> },
             focusTickEnabled = false,
             onFocusTickToggle = {},
@@ -376,6 +385,8 @@ private fun TimerScreenShortPreview() {
             themeMode = ThemeMode.LIGHT,
             onThemeToggle = {},
             soundSettings = SoundSettingsState(),
+            schedule = SoundSchedule(),
+            onScheduleChange = {},
             onSoundSelected = { _, _ -> },
             focusTickEnabled = false,
             onFocusTickToggle = {},

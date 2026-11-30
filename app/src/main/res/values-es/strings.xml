@@ -36,4 +36,12 @@
     <string name="notification_break_start_text">Descanso de 5 minutos iniciado</string>
     <string name="focus_tick_label">Tic durante el enfoque</string>
     <string name="focus_tick_description">Sonido de tic durante el enfoque: reproduce un tic suave cada segundo mientras las notificaciones de fase están activadas</string>
+    <string name="working_hours">Horario de trabajo</string>
+    <string name="hours_unrestricted">A cualquier hora</string>
+    <string name="hours_enable">Limitar el horario de los sonidos</string>
+    <string name="hours_description">Reproducir los sonidos de inicio y fin de concentración y el tictac solo en los días y horas elegidos.</string>
+    <string name="hours_start">Inicio</string>
+    <string name="hours_end">Fin</string>
+    <string name="hours_empty">Con este horario no sonará nada.</string>
+    <string name="hours_overnight">Termina al día siguiente.</string>
 </resources>
