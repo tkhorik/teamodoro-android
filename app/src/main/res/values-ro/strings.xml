@@ -40,4 +40,12 @@
     <string name="notification_break_start_text">A început pauza de 5 minute</string>
     <string name="focus_tick_label">Ticăit în timpul concentrării</string>
     <string name="focus_tick_description">Sunet de ticăit în timpul concentrării: redă un ticăit discret în fiecare secundă cât timp notificările de fază sunt activate</string>
+    <string name="working_hours">Program de lucru</string>
+    <string name="hours_unrestricted">Oricând</string>
+    <string name="hours_enable">Limitează orele cu sunet</string>
+    <string name="hours_description">Redă sunetele de început și sfârșit de concentrare și ticăitul doar în zilele și intervalul alese.</string>
+    <string name="hours_start">Început</string>
+    <string name="hours_end">Sfârșit</string>
+    <string name="hours_empty">Cu acest program nu se va auzi niciun sunet.</string>
+    <string name="hours_overnight">Se încheie în ziua următoare.</string>
 </resources>

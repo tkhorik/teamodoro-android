@@ -3,6 +3,10 @@ package com.teamodoro.service
 import android.app.NotificationManager
 import android.media.AudioManager
 import com.teamodoro.domain.TimerPhase
+import com.teamodoro.domain.SoundSchedule
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneOffset
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test
@@ -15,7 +19,11 @@ class TickSoundPolicyTest {
         phase: TimerPhase = TimerPhase.WORK,
         interruptionFilter: Int = NotificationManager.INTERRUPTION_FILTER_ALL,
         ringerMode: Int = AudioManager.RINGER_MODE_NORMAL,
-    ) = TickSoundPolicy.shouldTick(enabled, isTracking, phase, interruptionFilter, ringerMode)
+    ) = TickSoundPolicy.shouldTick(
+        enabled, isTracking, phase, interruptionFilter, ringerMode,
+        SoundSchedule(enabled = true),
+        Clock.fixed(Instant.parse("2026-11-23T12:00:00Z"), ZoneOffset.UTC),
+    )
 
     @Test
     fun `only enabled tracking focus ticks`() {

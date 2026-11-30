@@ -44,4 +44,13 @@
     <string name="notification_break_start_text">5-minute break started</string>
     <string name="focus_tick_label">Tick during focus</string>
     <string name="focus_tick_description">Tick sound during focus: plays a quiet tick every second while phase notifications are on</string>
+    <string name="working_hours">Working hours</string>
+    <string name="hours_unrestricted">Any time</string>
+    <string name="hours_enable">Limit sound hours</string>
+    <string name="hours_description">Limit focus start, focus end and ticking sounds to these days and times.</string>
+    <string name="hours_start">Start</string>
+    <string name="hours_end">End</string>
+    <string name="hours_empty">No sounds will play with this schedule.</string>
+    <string name="hours_overnight">Ends the following day.</string>
+    <string name="hours_range" translatable="false">%1$s – %2$s</string>
 </resources>

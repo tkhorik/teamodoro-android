@@ -32,7 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -41,6 +40,7 @@ import com.teamodoro.R
 import com.teamodoro.data.SoundEvent
 import com.teamodoro.data.TransitionSound
 import com.teamodoro.data.TransitionSoundRules
+import com.teamodoro.domain.SoundSchedule
 import com.teamodoro.domain.ThemeMode
 import com.teamodoro.locale.LocaleManager
 import com.teamodoro.ui.SoundChoiceUi
@@ -53,6 +53,8 @@ fun SettingsDialog(
     state: SoundSettingsState,
     themeMode: ThemeMode,
     onThemeSelected: (ThemeMode) -> Unit,
+    schedule: SoundSchedule,
+    onScheduleChange: (SoundSchedule) -> Unit,
     currentLanguageTag: String?,
     supportedLanguages: List<LocaleManager.AppLanguage>,
     onSoundSelected: (SoundEvent, TransitionSound) -> Unit,
@@ -112,6 +114,12 @@ fun SettingsDialog(
         return
     }
 
+    var showWorkingHours by rememberSaveable { mutableStateOf(false) }
+    if (showWorkingHours) {
+        WorkingHoursDialog(schedule, onScheduleChange, onDismiss = { showWorkingHours = false })
+        return
+    }
+
     val focusStartLabel = stringResource(R.string.sound_focus_start)
     val focusEndLabel = stringResource(R.string.sound_focus_end)
     val languageLabel = stringResource(R.string.settings_language_label)
@@ -138,6 +146,15 @@ fun SettingsDialog(
                     choice = state.focusEnd,
                     onClick = { launchPicker(SoundEvent.FOCUS_END, focusEndLabel) },
                 )
+                SettingsRow(
+                    label = stringResource(R.string.working_hours),
+                    value = when {
+                        !schedule.enabled -> stringResource(R.string.hours_unrestricted)
+                        schedule.days.isEmpty() || schedule.start == schedule.end -> stringResource(R.string.sound_silent)
+                        else -> stringResource(R.string.hours_range, formatTime(schedule.start), formatTime(schedule.end))
+                    },
+                    onClick = { showWorkingHours = true },
+                )
                 SettingsRow(languageLabel, languageValue, onClick = onLanguageClick)
                 SettingsRow(
                     label = stringResource(R.string.settings_appearance_label),
@@ -152,30 +169,6 @@ fun SettingsDialog(
             }
         },
     )
-}
-
-@Composable
-private fun SettingsRow(label: String, value: String, onClick: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .clickable(role = Role.Button, onClick = onClick)
-            .semantics(mergeDescendants = true) { contentDescription = "$label: $value" }
-            .padding(vertical = 12.dp),
-    ) {
-        Text(
-            text = label,
-            modifier = Modifier.clearAndSetSemantics {},
-            style = MaterialTheme.typography.bodyLarge,
-        )
-        Text(
-            text = value,
-            modifier = Modifier.clearAndSetSemantics {},
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
 }
 
 private fun ThemeMode.labelRes(): Int = when (this) {
@@ -231,15 +224,22 @@ private fun SoundRow(
         TransitionSound.Silent -> stringResource(R.string.sound_silent)
         is TransitionSound.Custom -> choice.customTitle ?: stringResource(R.string.sound_default)
     }
+    SettingsRow(label, choiceName, onClick)
+}
+
+@Composable
+private fun SettingsRow(label: String, value: String, onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 48.dp)
             .clickable(role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = "$label: $value" }
             .padding(vertical = 12.dp),
     ) {
         Text(text = label, style = MaterialTheme.typography.bodyLarge)
         Text(
-            text = choiceName,
+            text = value,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -265,6 +265,8 @@ private fun SettingsUkrainianLanguagePreview() {
             state = SoundSettingsState(),
             themeMode = ThemeMode.SYSTEM,
             onThemeSelected = {},
+            schedule = SoundSchedule(),
+            onScheduleChange = {},
             currentLanguageTag = "uk",
             supportedLanguages = listOf(LocaleManager.AppLanguage(tag = "uk", displayName = "Українська")),
             onSoundSelected = { _, _ -> },
@@ -285,6 +287,8 @@ private fun SettingsSpanishSystemDefaultPreview() {
             state = SoundSettingsState(),
             themeMode = ThemeMode.SYSTEM,
             onThemeSelected = {},
+            schedule = SoundSchedule(),
+            onScheduleChange = {},
             currentLanguageTag = null,
             supportedLanguages = emptyList(),
             onSoundSelected = { _, _ -> },

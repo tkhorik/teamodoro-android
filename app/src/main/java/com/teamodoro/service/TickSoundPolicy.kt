@@ -2,7 +2,9 @@ package com.teamodoro.service
 
 import android.app.NotificationManager
 import android.media.AudioManager
+import com.teamodoro.domain.SoundSchedule
 import com.teamodoro.domain.TimerPhase
+import java.time.Clock
 
 /**
  * Pure rules for deciding whether the quiet focus tick sounds this second.
@@ -18,9 +20,12 @@ internal object TickSoundPolicy {
         phase: TimerPhase,
         interruptionFilter: Int,
         ringerMode: Int,
+        schedule: SoundSchedule,
+        clock: Clock = Clock.systemDefaultZone(),
     ): Boolean = enabled &&
         isTracking &&
         phase == TimerPhase.WORK &&
         interruptionFilter == NotificationManager.INTERRUPTION_FILTER_ALL &&
-        ringerMode == AudioManager.RINGER_MODE_NORMAL
+        ringerMode == AudioManager.RINGER_MODE_NORMAL &&
+        schedule.allowsSound(clock)
 }

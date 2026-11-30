@@ -46,6 +46,7 @@ class MainActivity : AppCompatActivity() {
             val currentLanguageTag by viewModel.currentLanguageTag.collectAsStateWithLifecycle()
             val themeMode by themeViewModel.themeMode.collectAsStateWithLifecycle()
             val soundSettings by soundSettingsViewModel.state.collectAsStateWithLifecycle()
+            val schedule by soundSettingsViewModel.schedule.collectAsStateWithLifecycle()
             val focusTickEnabled by soundSettingsViewModel.focusTickEnabled.collectAsStateWithLifecycle()
             var showLanguageDialog by remember { mutableStateOf(false) }
 
@@ -72,6 +73,8 @@ class MainActivity : AppCompatActivity() {
                     onThemeSelected = themeViewModel::setThemeMode,
                     onThemeToggle = themeViewModel::toggleTheme,
                     soundSettings = soundSettings,
+                    schedule = schedule,
+                    onScheduleChange = soundSettingsViewModel::setSchedule,
                     onSoundSelected = soundSettingsViewModel::setSound,
                     focusTickEnabled = focusTickEnabled,
                     onFocusTickToggle = soundSettingsViewModel::setFocusTickEnabled,

@@ -20,6 +20,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.teamodoro.R
 import com.teamodoro.data.SoundEvent
 import com.teamodoro.data.TransitionSound
+import com.teamodoro.domain.SoundSchedule
 import com.teamodoro.domain.ThemeMode
 import com.teamodoro.locale.LocaleManager
 import com.teamodoro.ui.SoundSettingsState
@@ -60,6 +61,8 @@ class SettingsDialogTest {
                     onThemeToggle = {},
                     onThemeSelected = {},
                     soundSettings = SoundSettingsState(),
+                    schedule = SoundSchedule(),
+                    onScheduleChange = {},
                     onSoundSelected = { _, _ -> },
                     focusTickEnabled = false,
                     onFocusTickToggle = {},
@@ -88,6 +91,8 @@ class SettingsDialogTest {
             AppTheme(phase = com.teamodoro.domain.TimerPhase.WORK, themeMode = ThemeMode.DARK) {
                 SettingsDialog(
                     state = SoundSettingsState(),
+                    schedule = SoundSchedule(),
+                    onScheduleChange = {},
                     themeMode = current.value,
                     onThemeSelected = {
                         selections.add(it)
@@ -145,6 +150,8 @@ class SettingsDialogTest {
                         state = SoundSettingsState(),
                         themeMode = ThemeMode.SYSTEM,
                         onThemeSelected = {},
+                        schedule = SoundSchedule(),
+                        onScheduleChange = {},
                         currentLanguageTag = currentTag,
                         supportedLanguages = languages,
                         onSoundSelected = { _: SoundEvent, _: TransitionSound -> },

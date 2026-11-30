@@ -40,4 +40,12 @@
     <string name="notification_break_start_text">已开始 5 分钟休息时段</string>
     <string name="focus_tick_label">专注时滴答声</string>
     <string name="focus_tick_description">专注时的滴答声：开启阶段通知时，每秒播放一次轻柔的滴答声</string>
+    <string name="working_hours">工作时间</string>
+    <string name="hours_unrestricted">不限时段</string>
+    <string name="hours_enable">限制响铃时段</string>
+    <string name="hours_description">仅在所选日期和时段播放专注开始音、结束音和滴答声。</string>
+    <string name="hours_start">开始</string>
+    <string name="hours_end">结束</string>
+    <string name="hours_empty">此设置下不会播放声音。</string>
+    <string name="hours_overnight">于次日结束。</string>
 </resources>

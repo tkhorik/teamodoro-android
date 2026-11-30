@@ -40,4 +40,12 @@
     <string name="notification_break_start_text">Розпочато 5-хвилинну перерву</string>
     <string name="focus_tick_label">Цокання під час фокусу</string>
     <string name="focus_tick_description">Звук цокання під час фокусу: тихо цокає щосекунди, поки ввімкнено сповіщення про фази</string>
+    <string name="working_hours">Робочий час</string>
+    <string name="hours_unrestricted">У будь-який час</string>
+    <string name="hours_enable">Обмежити час звучання</string>
+    <string name="hours_description">Сигнали початку й завершення зосередження та цокання лунатимуть лише у вибрані дні й години.</string>
+    <string name="hours_start">Початок</string>
+    <string name="hours_end">Кінець</string>
+    <string name="hours_empty">За таким розкладом звуків не буде.</string>
+    <string name="hours_overnight">Закінчується наступного дня.</string>
 </resources>

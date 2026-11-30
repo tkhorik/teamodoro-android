@@ -7,7 +7,6 @@ import android.media.AudioManager
 import androidx.core.app.ServiceCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
-import com.teamodoro.data.SoundEvent
 import com.teamodoro.data.SoundPreferences
 import com.teamodoro.data.TimerPreferences
 import com.teamodoro.domain.CYCLE_MILLIS
@@ -46,13 +45,7 @@ class TimerService : LifecycleService() {
 
     private var timerJob: Job? = null
 
-    /**
-     * Identifies the last transition we already alerted on, as
-     * `cycleIndex * 2 + phase.ordinal`. Both the 1-second ticker and the
-     * AlarmManager broadcast can observe the same transition, so this keeps the
-     * user from getting the alert twice.
-     */
-    private var lastAlertedTransitionId: Long = NO_TRANSITION
+    private lateinit var transitionAlerts: TransitionAlerts
 
     override fun onCreate() {
         super.onCreate()
@@ -61,7 +54,11 @@ class TimerService : LifecycleService() {
         // worse, made the first ticker emission look like a WORK -> BREAK change
         // and fire a spurious "Take a break!" alert.
         val state = calculateTimerUseCase.calculate(System.currentTimeMillis())
-        lastAlertedTransitionId = transitionIdFor(System.currentTimeMillis())
+        transitionAlerts = TransitionAlerts(
+            lastId = transitionIdFor(System.currentTimeMillis()),
+            notify = notificationHelper::showTransitionNotification,
+            play = transitionSoundPlayer::play,
+        )
 
         // Android 14+ requires the foreground service type to be passed here and
         // to match the manifest declaration, or the service is killed on start.
@@ -127,6 +124,7 @@ class TimerService : LifecycleService() {
             phase = state.phase,
             interruptionFilter = notificationManager.currentInterruptionFilter,
             ringerMode = audioManager.ringerMode,
+            schedule = soundPreferences.getSchedule(),
         )
         if (due) tickSoundPlayer.tick()
     }
@@ -150,13 +148,10 @@ class TimerService : LifecycleService() {
     }
 
     private fun alertIfTransitionUnseen(nowMillis: Long, state: TimerState) {
-        val id = transitionIdFor(nowMillis)
-        if (id == lastAlertedTransitionId) return
-        lastAlertedTransitionId = id
-        notificationHelper.showTransitionNotification(state.phase)
-        transitionSoundPlayer.play(SoundEvent.forPhase(state.phase))
-        // Keep the alarm chain alive even if a previous one was dropped.
-        armAlarm(nowMillis)
+        if (transitionAlerts.postIfNew(transitionIdFor(nowMillis), state.phase)) {
+            // Keep the alarm chain alive even if a previous one was dropped.
+            armAlarm(nowMillis)
+        }
     }
 
     private fun armAlarm(nowMillis: Long) {
@@ -186,7 +181,6 @@ class TimerService : LifecycleService() {
         const val ACTION_STOP = "com.teamodoro.ACTION_STOP"
         const val ACTION_PHASE_TRANSITION = "com.teamodoro.ACTION_PHASE_TRANSITION"
 
-        private const val NO_TRANSITION = Long.MIN_VALUE
         private const val BOUNDARY_SLACK_MILLIS = 250L
     }
 }

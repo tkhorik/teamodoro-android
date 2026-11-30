@@ -40,4 +40,12 @@
     <string name="notification_break_start_text">5-minütige Pause gestartet</string>
     <string name="focus_tick_label">Ticken im Fokus</string>
     <string name="focus_tick_description">Tickgeräusch im Fokus: spielt jede Sekunde ein leises Ticken, solange die Phasenbenachrichtigungen aktiv sind</string>
+    <string name="working_hours">Arbeitszeiten</string>
+    <string name="hours_unrestricted">Jederzeit</string>
+    <string name="hours_enable">Tonzeiten begrenzen</string>
+    <string name="hours_description">Töne für Fokusbeginn, Fokusende und Ticken nur an diesen Tagen und zu diesen Zeiten abspielen.</string>
+    <string name="hours_start">Beginn</string>
+    <string name="hours_end">Ende</string>
+    <string name="hours_empty">Mit diesem Zeitplan werden keine Töne abgespielt.</string>
+    <string name="hours_overnight">Endet am nächsten Tag.</string>
 </resources>

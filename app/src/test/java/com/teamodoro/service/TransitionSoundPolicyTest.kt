@@ -2,6 +2,10 @@ package com.teamodoro.service
 
 import android.app.NotificationManager
 import android.media.AudioManager
+import com.teamodoro.domain.SoundSchedule
+import java.time.Clock
+import java.time.Instant
+import java.time.ZoneOffset
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -18,6 +22,8 @@ class TransitionSoundPolicyTest {
         channelImportance,
         interruptionFilter,
         ringerMode,
+        SoundSchedule(enabled = true),
+        Clock.fixed(Instant.parse("2026-11-23T12:00:00Z"), ZoneOffset.UTC),
     )
 
     @Test

@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import com.teamodoro.R
 import com.teamodoro.data.SoundEvent
 import com.teamodoro.data.TransitionSound
+import com.teamodoro.domain.SoundSchedule
 import com.teamodoro.domain.TimerPhase
 import com.teamodoro.domain.TimerState
 import com.teamodoro.domain.ThemeMode
@@ -75,6 +76,8 @@ fun TimerScreen(
     onThemeToggle: () -> Unit,
     onThemeSelected: (ThemeMode) -> Unit,
     soundSettings: SoundSettingsState,
+    schedule: SoundSchedule,
+    onScheduleChange: (SoundSchedule) -> Unit,
     onSoundSelected: (SoundEvent, TransitionSound) -> Unit,
     focusTickEnabled: Boolean,
     onFocusTickToggle: (Boolean) -> Unit,
@@ -168,6 +171,8 @@ fun TimerScreen(
             state = soundSettings,
             themeMode = themeMode,
             onThemeSelected = onThemeSelected,
+            schedule = schedule,
+            onScheduleChange = onScheduleChange,
             currentLanguageTag = currentLanguageTag,
             supportedLanguages = supportedLanguages,
             onSoundSelected = onSoundSelected,
@@ -328,6 +333,8 @@ private fun TimerScreenWorkPreview() {
             onThemeToggle = {},
             onThemeSelected = {},
             soundSettings = SoundSettingsState(),
+            schedule = SoundSchedule(),
+            onScheduleChange = {},
             onSoundSelected = { _, _ -> },
             focusTickEnabled = true,
             onFocusTickToggle = {},
@@ -355,6 +362,8 @@ private fun TimerScreenBreakPreview() {
             onThemeToggle = {},
             onThemeSelected = {},
             soundSettings = SoundSettingsState(),
+            schedule = SoundSchedule(),
+            onScheduleChange = {},
             onSoundSelected = { _, _ -> },
             focusTickEnabled = false,
             onFocusTickToggle = {},
@@ -382,6 +391,8 @@ private fun TimerScreenShortPreview() {
             onThemeToggle = {},
             onThemeSelected = {},
             soundSettings = SoundSettingsState(),
+            schedule = SoundSchedule(),
+            onScheduleChange = {},
             onSoundSelected = { _, _ -> },
             focusTickEnabled = false,
             onFocusTickToggle = {},
