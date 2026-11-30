@@ -10,13 +10,17 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -24,10 +28,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -37,15 +41,18 @@ import com.teamodoro.data.SoundEvent
 import com.teamodoro.data.TransitionSound
 import com.teamodoro.data.TransitionSoundRules
 import com.teamodoro.domain.SoundSchedule
+import com.teamodoro.domain.ThemeMode
 import com.teamodoro.locale.LocaleManager
 import com.teamodoro.ui.SoundChoiceUi
 import com.teamodoro.ui.SoundSettingsState
 import java.util.Locale
 
-/** Settings for transition sounds and the app language. */
+/** Settings for transition sounds, language and appearance. */
 @Composable
 fun SettingsDialog(
     state: SoundSettingsState,
+    themeMode: ThemeMode,
+    onThemeSelected: (ThemeMode) -> Unit,
     schedule: SoundSchedule,
     onScheduleChange: (SoundSchedule) -> Unit,
     currentLanguageTag: String?,
@@ -93,6 +100,20 @@ fun SettingsDialog(
         }
     }
 
+    var choosingAppearance by rememberSaveable { mutableStateOf(false) }
+    val settingsScroll = rememberScrollState()
+    if (choosingAppearance) {
+        AppearancePickerDialog(
+            themeMode = themeMode,
+            onSelect = { mode ->
+                onThemeSelected(mode)
+                choosingAppearance = false
+            },
+            onDismiss = { choosingAppearance = false },
+        )
+        return
+    }
+
     var showWorkingHours by rememberSaveable { mutableStateOf(false) }
     if (showWorkingHours) {
         WorkingHoursDialog(schedule, onScheduleChange, onDismiss = { showWorkingHours = false })
@@ -109,7 +130,7 @@ fun SettingsDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.settings_title)) },
         text = {
-            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+            Column(modifier = Modifier.verticalScroll(settingsScroll)) {
                 Text(
                     text = stringResource(R.string.sound_settings_title),
                     style = MaterialTheme.typography.titleSmall,
@@ -134,34 +155,60 @@ fun SettingsDialog(
                     },
                     onClick = { showWorkingHours = true },
                 )
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .clickable(role = Role.Button, onClick = onLanguageClick)
-                        .semantics(mergeDescendants = true) {
-                            contentDescription = "$languageLabel: $languageValue"
-                        }
-                        .padding(vertical = 12.dp),
-                ) {
-                    Text(
-                        text = languageLabel,
-                        modifier = Modifier.clearAndSetSemantics {},
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                    Text(
-                        text = languageValue,
-                        modifier = Modifier.clearAndSetSemantics {},
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                SettingsRow(languageLabel, languageValue, onClick = onLanguageClick)
+                SettingsRow(
+                    label = stringResource(R.string.settings_appearance_label),
+                    value = stringResource(themeMode.labelRes()),
+                    onClick = { choosingAppearance = true },
+                )
             }
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
                 Text(stringResource(android.R.string.ok))
             }
+        },
+    )
+}
+
+private fun ThemeMode.labelRes(): Int = when (this) {
+    ThemeMode.SYSTEM -> R.string.appearance_system
+    ThemeMode.LIGHT -> R.string.appearance_light
+    ThemeMode.DARK -> R.string.appearance_dark
+}
+
+@Composable
+private fun AppearancePickerDialog(
+    themeMode: ThemeMode,
+    onSelect: (ThemeMode) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.settings_appearance_label)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState()).selectableGroup()) {
+                ThemeMode.entries.forEach { mode ->
+                    val selected = mode == themeMode
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(selected, role = Role.RadioButton, onClick = { onSelect(mode) }),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = selected, onClick = null)
+                        Text(
+                            text = stringResource(mode.labelRes()),
+                            modifier = Modifier.padding(start = 8.dp),
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
         },
     )
 }
@@ -185,7 +232,9 @@ private fun SettingsRow(label: String, value: String, onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 48.dp)
             .clickable(role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = "$label: $value" }
             .padding(vertical = 12.dp),
     ) {
         Text(text = label, style = MaterialTheme.typography.bodyLarge)
@@ -210,10 +259,12 @@ internal fun resolveLanguageLabel(
 private fun SettingsUkrainianLanguagePreview() {
     com.teamodoro.ui.theme.AppTheme(
         phase = com.teamodoro.domain.TimerPhase.WORK,
-        themeMode = com.teamodoro.domain.ThemeMode.LIGHT,
+        themeMode = ThemeMode.LIGHT,
     ) {
         SettingsDialog(
             state = SoundSettingsState(),
+            themeMode = ThemeMode.SYSTEM,
+            onThemeSelected = {},
             schedule = SoundSchedule(),
             onScheduleChange = {},
             currentLanguageTag = "uk",
@@ -230,10 +281,12 @@ private fun SettingsUkrainianLanguagePreview() {
 private fun SettingsSpanishSystemDefaultPreview() {
     com.teamodoro.ui.theme.AppTheme(
         phase = com.teamodoro.domain.TimerPhase.WORK,
-        themeMode = com.teamodoro.domain.ThemeMode.LIGHT,
+        themeMode = ThemeMode.LIGHT,
     ) {
         SettingsDialog(
             state = SoundSettingsState(),
+            themeMode = ThemeMode.SYSTEM,
+            onThemeSelected = {},
             schedule = SoundSchedule(),
             onScheduleChange = {},
             currentLanguageTag = null,

@@ -70,6 +70,7 @@ class MainActivity : AppCompatActivity() {
                         }
                     },
                     themeMode = themeMode,
+                    onThemeSelected = themeViewModel::setThemeMode,
                     onThemeToggle = themeViewModel::toggleTheme,
                     soundSettings = soundSettings,
                     schedule = schedule,

@@ -27,10 +27,12 @@ class ThemeViewModel @Inject constructor(
     )
 
     fun toggleTheme() {
+        setThemeMode(themeMode.value.toggled(systemIsDark = isSystemInDarkTheme()))
+    }
+
+    fun setThemeMode(mode: ThemeMode) {
         viewModelScope.launch {
-            themePreferencesRepository.setThemeMode(
-                themeMode.value.toggled(systemIsDark = isSystemInDarkTheme()),
-            )
+            themePreferencesRepository.setThemeMode(mode)
         }
     }
 

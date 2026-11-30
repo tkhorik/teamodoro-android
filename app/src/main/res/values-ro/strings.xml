@@ -8,6 +8,10 @@
     <string name="settings_language_label">Limba aplicației</string>
     <string name="settings_language_dialog_title">Alege limba</string>
     <string name="settings_language_system_default">Limba sistemului</string>
+    <string name="settings_appearance_label">Aspect</string>
+    <string name="appearance_system">Sistem</string>
+    <string name="appearance_light">Luminos</string>
+    <string name="appearance_dark">Întunecat</string>
     <string name="theme_switch_to_dark">Comută la tema întunecată</string>
     <string name="theme_switch_to_light">Comută la tema luminoasă</string>
     <string name="about_open_label">Află cum funcționează Teamodoro</string>

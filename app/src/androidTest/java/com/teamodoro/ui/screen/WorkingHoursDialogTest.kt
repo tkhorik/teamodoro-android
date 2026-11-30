@@ -24,6 +24,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.teamodoro.R
 import com.teamodoro.data.SoundPreferences
+import com.teamodoro.domain.ThemeMode
 import com.teamodoro.ui.SoundSettingsState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -57,6 +58,8 @@ class WorkingHoursDialogTest {
             if (showing.value) {
                 SettingsDialog(
                     state = SoundSettingsState(),
+                    themeMode = ThemeMode.SYSTEM,
+                    onThemeSelected = {},
                     schedule = preferences.scheduleFlow.collectAsState(preferences.getSchedule()).value,
                     onScheduleChange = preferences::setSchedule,
                     currentLanguageTag = null,
