@@ -10,6 +10,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.time.Clock
 import java.time.DayOfWeek
+import java.time.Duration
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
@@ -58,6 +59,32 @@ class ScheduledSoundsTest {
         checkBoth(friday, "2026-11-28T06:00", false)
         checkBoth(weekdays.copy(days = emptySet()), "2026-11-23T12:00", false)
         checkBoth(weekdays.copy(end = weekdays.start), "2026-11-23T09:00", false)
+    }
+
+    @Test
+    fun `early alarm at window opening posts once without sound or ticker replay`() {
+        val schedule = weekdays.copy(start = LocalTime.of(8, 30))
+        var playbackClock = clock("2026-11-23T08:29:59.900")
+        val phaseClock = Clock.offset(playbackClock, Duration.ofMillis(250))
+        val timer = CalculateTimerUseCase()
+        val phase = timer.calculate(phaseClock.millis()).phase
+        val notifications = mutableListOf<TimerPhase>()
+        val sounds = mutableListOf<SoundEvent>()
+        val alerts = TransitionAlerts(0, notifications::add) { event ->
+            if (transitionAllowed(schedule, playbackClock)) sounds += event
+        }
+
+        assertEquals(TimerPhase.WORK, phase)
+        assertEquals(true, transitionAllowed(schedule, phaseClock))
+        assertEquals(true, alerts.postIfNew(1, phase))
+        assertEquals(listOf(phase), notifications)
+        assertEquals(emptyList<SoundEvent>(), sounds)
+
+        playbackClock = clock("2026-11-23T08:30:00")
+        assertEquals(true, transitionAllowed(schedule, playbackClock))
+        assertEquals(false, alerts.postIfNew(1, timer.calculate(playbackClock.millis()).phase))
+        assertEquals(listOf(phase), notifications)
+        assertEquals(emptyList<SoundEvent>(), sounds)
     }
 
     @Test

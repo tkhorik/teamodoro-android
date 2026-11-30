@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -92,9 +93,10 @@ internal fun WorkingHoursDialog(
                                     val days = if (selected) schedule.days - day else schedule.days + day
                                     onChange(schedule.copy(days = days))
                                 },
-                                leadingIcon = if (selected) {
-                                    { Icon(Icons.Default.Check, null, Modifier.size(FilterChipDefaults.IconSize)) }
-                                } else null,
+                                leadingIcon = {
+                                    val iconSize = Modifier.size(FilterChipDefaults.IconSize)
+                                    if (selected) Icon(Icons.Default.Check, null, iconSize) else Spacer(iconSize)
+                                },
                                 label = { Text(day.getDisplayName(TextStyle.SHORT_STANDALONE, locale)) },
                                 modifier = Modifier.semantics {
                                     contentDescription = day.getDisplayName(TextStyle.FULL_STANDALONE, locale)

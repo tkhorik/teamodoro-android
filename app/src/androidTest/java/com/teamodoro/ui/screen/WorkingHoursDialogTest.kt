@@ -77,8 +77,12 @@ class WorkingHoursDialogTest {
         val ok = context.getString(android.R.string.ok)
         openEditor()
         toggle().assertIsOff().performClick()
+        fun dayBounds() = DayOfWeek.values().map { day(it).fetchSemanticsNode().boundsInRoot }
+        val originalBounds = dayBounds()
         day(DayOfWeek.MONDAY).assertIsSelected().performClick()
+        assertEquals(originalBounds, dayBounds())
         day(DayOfWeek.SUNDAY).assertIsNotSelected().performClick()
+        assertEquals(originalBounds, dayBounds())
         assertFalse(playbackPreferences.getSchedule().allowsSound(sunday))
         composeRule.onNodeWithText(context.getString(R.string.hours_start)).performScrollTo().performClick()
         onView(isAssignableFrom(TimePicker::class.java)).perform(object : ViewAction {
