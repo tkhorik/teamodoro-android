@@ -13,6 +13,9 @@
     <string name="settings_language_system_default">System default</string>
     <string name="theme_switch_to_dark">Switch to dark theme</string>
     <string name="theme_switch_to_light">Switch to light theme</string>
+    <string name="invite_teammate">Invite a teammate</string>
+    <string name="invitation_message">Join me on Teamodoro for Android!\n%1$s</string>
+    <string name="install_url" translatable="false">https://github.com/tkhorik/teamodoro-android/releases/latest</string>
     <string name="about_open_label">Learn how Teamodoro works</string>
     <string name="about_dialog_title">How Teamodoro works</string>
     <string name="about_dialog_cycle">Teamodoro repeats a %3$d-minute cycle: a %1$d-minute focus period followed by a %2$d-minute break.</string>

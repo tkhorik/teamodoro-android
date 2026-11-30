@@ -10,6 +10,8 @@
     <string name="settings_language_system_default">Язык системы</string>
     <string name="theme_switch_to_dark">Переключиться на тёмную тему</string>
     <string name="theme_switch_to_light">Переключиться на светлую тему</string>
+    <string name="invite_teammate">Пригласить коллегу</string>
+    <string name="invitation_message">Присоединяйся ко мне в Teamodoro для Android!\n%1$s</string>
     <string name="about_open_label">Узнать, как работает Teamodoro</string>
     <string name="about_dialog_title">Как работает Teamodoro</string>
     <string name="about_dialog_cycle">Teamodoro повторяет один цикл: фокус — %1$d мин., затем перерыв — %2$d мин., и так каждые %3$d мин.</string>

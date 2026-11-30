@@ -10,6 +10,8 @@
     <string name="settings_language_system_default">Langue du système</string>
     <string name="theme_switch_to_dark">Passer au thème sombre</string>
     <string name="theme_switch_to_light">Passer au thème clair</string>
+    <string name="invite_teammate">Inviter un membre de l’équipe</string>
+    <string name="invitation_message">Rejoins-moi sur Teamodoro pour Android !\n%1$s</string>
     <string name="about_open_label">Découvrir le fonctionnement de Teamodoro</string>
     <string name="about_dialog_title">Fonctionnement de Teamodoro</string>
     <string name="about_dialog_cycle">Teamodoro répète un cycle : %1$d minutes de concentration suivies d’une pause de %2$d minutes, toutes les %3$d minutes.</string>

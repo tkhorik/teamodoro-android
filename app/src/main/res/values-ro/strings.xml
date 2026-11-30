@@ -10,6 +10,8 @@
     <string name="settings_language_system_default">Limba sistemului</string>
     <string name="theme_switch_to_dark">Comută la tema întunecată</string>
     <string name="theme_switch_to_light">Comută la tema luminoasă</string>
+    <string name="invite_teammate">Invită un coleg de echipă</string>
+    <string name="invitation_message">Hai cu mine pe Teamodoro pentru Android!\n%1$s</string>
     <string name="about_open_label">Află cum funcționează Teamodoro</string>
     <string name="about_dialog_title">Cum funcționează Teamodoro</string>
     <string name="about_dialog_cycle">Teamodoro repetă un ciclu: concentrare %1$d min., urmată de o pauză de %2$d min., la fiecare %3$d min.</string>
