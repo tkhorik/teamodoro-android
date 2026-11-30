@@ -8,12 +8,12 @@
     "needs_human": "factory:needs-human"
   },
   "routing": {
-    "low": {"code": "gpt-6.1-terra"},
+    "low": {"code": "gpt-6-luna"},
     "medium": {"code": "gpt-6.2-sol"},
     "high": {"code": "gpt-6.2-sol"}
   },
   "surface_reviewers": {
-    "ui": {"ux": "gpt-6.2-sol", "ui": "gpt-6.1-terra"},
+    "ui": {"ux": "gpt-6.2-sol", "ui": "gpt-6-luna"},
     "security": {"security": "gpt-6.2-astra"}
   }
 }
