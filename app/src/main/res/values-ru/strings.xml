@@ -30,6 +30,7 @@
     <string name="sound_focus_end">Звук конца фокуса</string>
     <string name="sound_default">По умолчанию</string>
     <string name="sound_silent">Без звука</string>
+    <string name="sound_picker_unavailable">На этом устройстве нет системного окна для выбора звука из списка доступных.</string>
     <string name="notification_channel_timer_name">Таймер</string>
     <string name="notification_channel_timer_description">Уведомление о работающем таймере</string>
     <string name="notification_channel_transition_name">Смена фаз</string>

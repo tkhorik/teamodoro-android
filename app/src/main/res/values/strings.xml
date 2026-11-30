@@ -34,6 +34,7 @@
     <string name="sound_focus_end">Focus end sound</string>
     <string name="sound_default">Default</string>
     <string name="sound_silent">Silent</string>
+    <string name="sound_picker_unavailable">This device has no system sound picker for browsing device sounds.</string>
 
     <string name="notification_channel_timer_name">Timer</string>
     <string name="notification_channel_timer_description">Ongoing timer notification</string>
