@@ -54,6 +54,7 @@ class SettingsDialogTest {
                     isTracking = false,
                     onStart = {},
                     onStop = {},
+                    onInvite = {},
                     currentLanguageTag = "uk",
                     supportedLanguages = languages,
                     onLanguageRowClick = {},

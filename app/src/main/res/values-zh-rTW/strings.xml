@@ -14,6 +14,8 @@
     <string name="appearance_dark">深色</string>
     <string name="theme_switch_to_dark">切換至深色主題</string>
     <string name="theme_switch_to_light">切換至淺色主題</string>
+    <string name="invite_teammate">邀請隊友</string>
+    <string name="invitation_message">和我一起使用 Android 版 Teamodoro 吧！\n%1$s</string>
     <string name="about_open_label">了解 Teamodoro 的運作方式</string>
     <string name="about_dialog_title">Teamodoro 如何運作</string>
     <string name="about_dialog_cycle">Teamodoro 不斷重複同一個週期：先專注 %1$d 分鐘，再休息 %2$d 分鐘，每 %3$d 分鐘一輪。</string>

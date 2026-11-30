@@ -14,6 +14,8 @@
     <string name="appearance_dark">Oscuro</string>
     <string name="theme_switch_to_dark">Cambiar al tema oscuro</string>
     <string name="theme_switch_to_light">Cambiar al tema claro</string>
+    <string name="invite_teammate">Invitar a un compañero de equipo</string>
+    <string name="invitation_message">¡Únete a mí en Teamodoro para Android!\n%1$s</string>
     <string name="about_open_label">Descubre cómo funciona Teamodoro</string>
     <string name="about_dialog_title">Cómo funciona Teamodoro</string>
     <string name="about_dialog_cycle">Teamodoro repite un ciclo: %1$d minutos de concentración seguidos de un descanso de %2$d minutos, cada %3$d minutos.</string>

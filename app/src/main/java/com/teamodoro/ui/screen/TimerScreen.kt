@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -69,6 +70,7 @@ fun TimerScreen(
     isTracking: Boolean,
     onStart: () -> Unit,
     onStop: () -> Unit,
+    onInvite: () -> Unit,
     currentLanguageTag: String?,
     supportedLanguages: List<LocaleManager.AppLanguage>,
     onLanguageRowClick: () -> Unit,
@@ -101,6 +103,12 @@ fun TimerScreen(
                     )
                 },
                 actions = {
+                    IconButton(onClick = onInvite) {
+                        Icon(
+                            imageVector = Icons.Default.Share,
+                            contentDescription = stringResource(R.string.invite_teammate),
+                        )
+                    }
                     IconButton(onClick = { showSettings = true }) {
                         Icon(
                             imageVector = Icons.Default.Settings,
@@ -326,6 +334,7 @@ private fun TimerScreenWorkPreview() {
             isTracking = true,
             onStart = {},
             onStop = {},
+            onInvite = {},
             currentLanguageTag = null,
             supportedLanguages = emptyList(),
             onLanguageRowClick = {},
@@ -355,6 +364,7 @@ private fun TimerScreenBreakPreview() {
             isTracking = false,
             onStart = {},
             onStop = {},
+            onInvite = {},
             currentLanguageTag = null,
             supportedLanguages = emptyList(),
             onLanguageRowClick = {},
@@ -384,6 +394,7 @@ private fun TimerScreenShortPreview() {
             isTracking = true,
             onStart = {},
             onStop = {},
+            onInvite = {},
             currentLanguageTag = null,
             supportedLanguages = emptyList(),
             onLanguageRowClick = {},

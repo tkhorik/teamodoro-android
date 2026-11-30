@@ -1,6 +1,8 @@
 package com.teamodoro.ui
 
 import android.Manifest
+import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -14,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.teamodoro.R
 import com.teamodoro.ui.screen.LanguagePickerDialog
 import com.teamodoro.ui.screen.TimerScreen
 import com.teamodoro.ui.theme.AppTheme
@@ -56,6 +59,7 @@ class MainActivity : AppCompatActivity() {
                     isTracking = isTracking,
                     onStart = viewModel::startTimer,
                     onStop = viewModel::stopTimer,
+                    onInvite = { startActivity(invitationChooser(this)) },
                     currentLanguageTag = currentLanguageTag,
                     supportedLanguages = viewModel.supportedLanguages,
                     onLanguageRowClick = {
@@ -111,4 +115,13 @@ class MainActivity : AppCompatActivity() {
             notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
+}
+
+internal fun invitationChooser(context: Context): Intent {
+    val invitation = context.getString(R.string.invitation_message, context.getString(R.string.install_url))
+    val send = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_TEXT, invitation)
+    }
+    return Intent.createChooser(send, null)
 }
