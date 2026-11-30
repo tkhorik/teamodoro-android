@@ -15,8 +15,8 @@ and artifacts without starting work.
 For `$factory run`, run `factory/bin/job queue`. Start only new and resume rows
 within configured concurrency, skipping jobs already active. For `$factory run N`,
 select only issue N; honor hold/wait/skip. Use `job create N` for a new labeled issue.
-A replied needs-info job resumes with `job advance ID intake`. Read the saved stage
-and round after each transition. Recheck the queue when a job finishes. Keep working
+A replied needs-info job resumes with `job advance ID intake`. Take the stage
+and round from the line `job advance` prints. Recheck the queue when a job finishes. Keep working
 until all selected jobs are parked or done; report PRs, open questions and gate failures.
 
 Delegate each role to its matching project agent in .codex/agents (prefix factory_
@@ -27,6 +27,23 @@ Pass artifact paths instead of interpolating issue text. Keep the main checkout
 unchanged. Only the builder changes product files, in the assigned worktree.
 Resume a live builder for rework, otherwise give a fresh builder the same paths.
 Do not substitute a generic agent silently if the project agents are not loaded.
+
+## Keep your context small
+
+Every call you make re-sends this whole conversation, so spend calls, not just words, sparingly.
+
+- Start `$factory run` in a fresh session. Read factory/project.md once.
+- Read a job's `job.json` once, when you first pick the job up, for its paths, branch,
+  issue and reviewers. After that use the one-line output of `job advance` and
+  `job sync`; do not `cat job.json` again.
+- Do not read issue.md, intake.md, spec.md, build.md, reviews or decision.md. Agents
+  read them by path, each agent's final line is its verdict, and `job advance` checks
+  the files itself. Open an artifact only to report why a job parked, and then read
+  only the section that says so.
+- Wait for agents with the longest timeout the wait tool allows and for all running
+  agents at once. Do not poll with short waits or list agents between waits.
+- Batch independent commands into one call. Do not re-read this skill, AGENTS.md or
+  factory/bin sources during a run.
 
 ## Transitions
 
