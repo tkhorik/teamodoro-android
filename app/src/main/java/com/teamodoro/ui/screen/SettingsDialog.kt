@@ -62,6 +62,7 @@ fun SettingsDialog(
     onDismiss: () -> Unit,
 ) {
     var pendingEvent by rememberSaveable { mutableStateOf<SoundEvent?>(null) }
+    var fallbackEvent by rememberSaveable { mutableStateOf<SoundEvent?>(null) }
     val defaultUri = Settings.System.DEFAULT_NOTIFICATION_URI
 
     val pickerLauncher = rememberLauncherForActivityResult(
@@ -95,13 +96,31 @@ fun SettingsDialog(
         pendingEvent = event
         try {
             pickerLauncher.launch(intent)
-        } catch (e: ActivityNotFoundException) {
+        } catch (_: ActivityNotFoundException) {
             pendingEvent = null
+            fallbackEvent = event
         }
     }
 
     var choosingAppearance by rememberSaveable { mutableStateOf(false) }
     val settingsScroll = rememberScrollState()
+    val focusStartLabel = stringResource(R.string.sound_focus_start)
+    val focusEndLabel = stringResource(R.string.sound_focus_end)
+    fallbackEvent?.let { event ->
+        SoundFallbackDialog(
+            title = when (event) {
+                SoundEvent.FOCUS_START -> focusStartLabel
+                SoundEvent.FOCUS_END -> focusEndLabel
+            },
+            current = state[event].sound,
+            onSelect = { sound ->
+                onSoundSelected(event, sound)
+                fallbackEvent = null
+            },
+            onDismiss = { fallbackEvent = null },
+        )
+        return
+    }
     if (choosingAppearance) {
         AppearancePickerDialog(
             themeMode = themeMode,
@@ -120,8 +139,6 @@ fun SettingsDialog(
         return
     }
 
-    val focusStartLabel = stringResource(R.string.sound_focus_start)
-    val focusEndLabel = stringResource(R.string.sound_focus_end)
     val languageLabel = stringResource(R.string.settings_language_label)
     val languageValue = resolveLanguageLabel(currentLanguageTag, supportedLanguages)
         ?: stringResource(R.string.settings_language_system_default)
@@ -189,20 +206,35 @@ private fun AppearancePickerDialog(
         text = {
             Column(modifier = Modifier.verticalScroll(rememberScrollState()).selectableGroup()) {
                 ThemeMode.entries.forEach { mode ->
-                    val selected = mode == themeMode
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .selectable(selected, role = Role.RadioButton, onClick = { onSelect(mode) }),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(selected = selected, onClick = null)
-                        Text(
-                            text = stringResource(mode.labelRes()),
-                            modifier = Modifier.padding(start = 8.dp),
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
+                    ChoiceRow(stringResource(mode.labelRes()), mode == themeMode) { onSelect(mode) }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
+        },
+    )
+}
+
+@Composable
+private fun SoundFallbackDialog(
+    title: String,
+    current: TransitionSound,
+    onSelect: (TransitionSound) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                Text(stringResource(R.string.sound_picker_unavailable))
+                Column(modifier = Modifier.selectableGroup()) {
+                    ChoiceRow(stringResource(R.string.sound_default), current == TransitionSound.Default) {
+                        onSelect(TransitionSound.Default)
+                    }
+                    ChoiceRow(stringResource(R.string.sound_silent), current == TransitionSound.Silent) {
+                        onSelect(TransitionSound.Silent)
                     }
                 }
             }
@@ -211,6 +243,24 @@ private fun AppearancePickerDialog(
             TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
         },
     )
+}
+
+@Composable
+private fun ChoiceRow(label: String, selected: Boolean, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .selectable(selected, role = Role.RadioButton, onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = selected, onClick = null)
+        Text(
+            text = label,
+            modifier = Modifier.padding(start = 8.dp),
+            style = MaterialTheme.typography.bodyLarge,
+        )
+    }
 }
 
 @Composable

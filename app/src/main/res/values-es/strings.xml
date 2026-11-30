@@ -28,6 +28,7 @@
     <string name="sound_focus_end">Sonido al terminar el enfoque</string>
     <string name="sound_default">Predeterminado</string>
     <string name="sound_silent">Silencio</string>
+    <string name="sound_picker_unavailable">Este dispositivo no tiene un selector de sonidos del sistema para explorar los sonidos disponibles.</string>
     <string name="notification_channel_timer_name">Temporizador</string>
     <string name="notification_channel_timer_description">Notificación del temporizador en curso</string>
     <string name="notification_channel_transition_name">Cambios de fase</string>

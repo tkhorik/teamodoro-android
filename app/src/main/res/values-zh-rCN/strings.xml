@@ -28,6 +28,7 @@
     <string name="sound_focus_end">专注结束提示音</string>
     <string name="sound_default">默认</string>
     <string name="sound_silent">静音</string>
+    <string name="sound_picker_unavailable">此设备没有系统声音选择器，无法浏览设备上的声音。</string>
     <string name="notification_channel_timer_name">计时器</string>
     <string name="notification_channel_timer_description">正在运行的计时器通知</string>
     <string name="notification_channel_transition_name">阶段切换</string>

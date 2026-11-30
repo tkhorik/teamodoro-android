@@ -28,6 +28,7 @@
     <string name="sound_focus_end">專注結束提示音</string>
     <string name="sound_default">預設</string>
     <string name="sound_silent">靜音</string>
+    <string name="sound_picker_unavailable">此裝置沒有系統音效選擇器，無法瀏覽裝置上的音效。</string>
     <string name="notification_channel_timer_name">計時器</string>
     <string name="notification_channel_timer_description">進行中的計時器通知</string>
     <string name="notification_channel_transition_name">階段切換</string>

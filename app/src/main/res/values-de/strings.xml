@@ -28,6 +28,7 @@
     <string name="sound_focus_end">Ton bei Fokusende</string>
     <string name="sound_default">Standard</string>
     <string name="sound_silent">Lautlos</string>
+    <string name="sound_picker_unavailable">Dieses Gerät hat keine Systemauswahl zum Durchsuchen der Gerätetöne.</string>
     <string name="notification_channel_timer_name">Timer</string>
     <string name="notification_channel_timer_description">Laufende Timer-Benachrichtigung</string>
     <string name="notification_channel_transition_name">Phasenwechsel</string>

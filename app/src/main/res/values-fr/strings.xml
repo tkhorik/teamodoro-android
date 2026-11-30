@@ -28,6 +28,7 @@
     <string name="sound_focus_end">Son de fin de concentration</string>
     <string name="sound_default">Par défaut</string>
     <string name="sound_silent">Silencieux</string>
+    <string name="sound_picker_unavailable">Cet appareil ne dispose pas de sélecteur de sons système pour parcourir les sons disponibles.</string>
     <string name="notification_channel_timer_name">Minuteur</string>
     <string name="notification_channel_timer_description">Notification du minuteur en cours</string>
     <string name="notification_channel_transition_name">Changements de phase</string>

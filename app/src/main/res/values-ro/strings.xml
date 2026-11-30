@@ -28,6 +28,7 @@
     <string name="sound_focus_end">Sunet la sfârșitul concentrării</string>
     <string name="sound_default">Implicit</string>
     <string name="sound_silent">Silențios</string>
+    <string name="sound_picker_unavailable">Acest dispozitiv nu are un selector de sunete de sistem pentru a răsfoi sunetele disponibile.</string>
     <string name="notification_channel_timer_name">Cronometru</string>
     <string name="notification_channel_timer_description">Notificare pentru cronometrul activ</string>
     <string name="notification_channel_transition_name">Schimbări de fază</string>
