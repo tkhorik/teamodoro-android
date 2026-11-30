@@ -8,6 +8,10 @@
     <string name="settings_language_label">Langue de l\'application</string>
     <string name="settings_language_dialog_title">Choisir la langue</string>
     <string name="settings_language_system_default">Langue du système</string>
+    <string name="settings_appearance_label">Apparence</string>
+    <string name="appearance_system">Système</string>
+    <string name="appearance_light">Clair</string>
+    <string name="appearance_dark">Sombre</string>
     <string name="theme_switch_to_dark">Passer au thème sombre</string>
     <string name="theme_switch_to_light">Passer au thème clair</string>
     <string name="about_open_label">Découvrir le fonctionnement de Teamodoro</string>

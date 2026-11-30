@@ -3,13 +3,21 @@ package com.teamodoro.ui.screen
 import androidx.compose.material3.Text
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.teamodoro.R
 import com.teamodoro.data.SoundEvent
 import com.teamodoro.data.TransitionSound
 import com.teamodoro.domain.ThemeMode
@@ -50,6 +58,7 @@ class SettingsDialogTest {
                     onLanguageRowClick = {},
                     themeMode = ThemeMode.LIGHT,
                     onThemeToggle = {},
+                    onThemeSelected = {},
                     soundSettings = SoundSettingsState(),
                     onSoundSelected = { _, _ -> },
                     focusTickEnabled = false,
@@ -62,6 +71,57 @@ class SettingsDialogTest {
         composeRule.onNodeWithContentDescription("Settings").performClick()
         composeRule.onNodeWithText("Settings").fetchSemanticsNode()
         composeRule.onNodeWithText("Notification sounds").fetchSemanticsNode()
+    }
+
+    @Test
+    fun appearanceShowsSavedModeAndAppliesEachChoiceOnce() {
+        val current = mutableStateOf(ThemeMode.SYSTEM)
+        val selections = mutableListOf<ThemeMode>()
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val appearance = context.getString(R.string.settings_appearance_label)
+        val choices = mapOf(
+            ThemeMode.SYSTEM to context.getString(R.string.appearance_system),
+            ThemeMode.LIGHT to context.getString(R.string.appearance_light),
+            ThemeMode.DARK to context.getString(R.string.appearance_dark),
+        )
+        composeRule.setContent {
+            AppTheme(phase = com.teamodoro.domain.TimerPhase.WORK, themeMode = ThemeMode.DARK) {
+                SettingsDialog(
+                    state = SoundSettingsState(),
+                    themeMode = current.value,
+                    onThemeSelected = {
+                        selections.add(it)
+                        current.value = it
+                    },
+                    currentLanguageTag = null,
+                    supportedLanguages = languages,
+                    onSoundSelected = { _, _ -> },
+                    onLanguageClick = {},
+                    onDismiss = {},
+                )
+            }
+        }
+
+        val expected = mutableListOf<ThemeMode>()
+        for (next in listOf(ThemeMode.LIGHT, ThemeMode.DARK, ThemeMode.SYSTEM)) {
+            val saved = current.value
+            composeRule.onNodeWithContentDescription("$appearance: ${choices.getValue(saved)}")
+                .assertHasClickAction().performScrollTo().performClick()
+            composeRule.onAllNodes(isSelectable()).assertCountEquals(3)
+            choices.forEach { (mode, label) ->
+                val option = composeRule.onNodeWithText(label)
+                if (mode == saved) option.assertIsSelected() else option.assertIsNotSelected()
+            }
+            composeRule.onNodeWithText(choices.getValue(next)).performClick()
+            expected.add(next)
+            composeRule.runOnIdle { assertEquals(expected, selections) }
+        }
+
+        val systemRow = composeRule.onNodeWithContentDescription("$appearance: ${choices.getValue(ThemeMode.SYSTEM)}")
+        systemRow.performScrollTo().performClick()
+        composeRule.onNodeWithText(context.getString(android.R.string.cancel), ignoreCase = true).performClick()
+        systemRow.assertHasClickAction()
+        composeRule.runOnIdle { assertEquals(expected, selections) }
     }
 
     @Test
@@ -83,6 +143,8 @@ class SettingsDialogTest {
                 if (isVisible.value) {
                     SettingsDialog(
                         state = SoundSettingsState(),
+                        themeMode = ThemeMode.SYSTEM,
+                        onThemeSelected = {},
                         currentLanguageTag = currentTag,
                         supportedLanguages = languages,
                         onSoundSelected = { _: SoundEvent, _: TransitionSound -> },

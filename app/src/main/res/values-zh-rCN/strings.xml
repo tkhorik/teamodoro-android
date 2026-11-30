@@ -8,6 +8,10 @@
     <string name="settings_language_label">应用语言</string>
     <string name="settings_language_dialog_title">选择语言</string>
     <string name="settings_language_system_default">系统默认</string>
+    <string name="settings_appearance_label">外观</string>
+    <string name="appearance_system">跟随系统</string>
+    <string name="appearance_light">浅色</string>
+    <string name="appearance_dark">深色</string>
     <string name="theme_switch_to_dark">切换到深色主题</string>
     <string name="theme_switch_to_light">切换到浅色主题</string>
     <string name="about_open_label">了解 Teamodoro 的工作方式</string>

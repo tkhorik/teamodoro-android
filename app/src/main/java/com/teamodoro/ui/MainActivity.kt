@@ -69,6 +69,7 @@ class MainActivity : AppCompatActivity() {
                         }
                     },
                     themeMode = themeMode,
+                    onThemeSelected = themeViewModel::setThemeMode,
                     onThemeToggle = themeViewModel::toggleTheme,
                     soundSettings = soundSettings,
                     onSoundSelected = soundSettingsViewModel::setSound,
