@@ -79,9 +79,10 @@ class PhaseWidgetProvider : AppWidgetProvider() {
         // RTC does not wake a sleeping device just to redraw the launcher.
         if (endsAt == null) {
             alarm.cancel(operation)
-        } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarm.canScheduleExactAlarms()) {
+        } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
             alarm.setExact(AlarmManager.RTC, endsAt, operation)
         } else {
+            // Revoking exact-alarm access must not cancel the widget's next refresh.
             alarm.set(AlarmManager.RTC, endsAt, operation)
         }
     }
