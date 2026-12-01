@@ -48,6 +48,7 @@ class InvitationTest {
                 onLanguageRowClick = {},
                 themeMode = ThemeMode.SYSTEM,
                 onThemeToggle = {},
+                onThemeSelected = {},
                 soundSettings = SoundSettingsState(),
                 schedule = SoundSchedule(),
                 onScheduleChange = {},

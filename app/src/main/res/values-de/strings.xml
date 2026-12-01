@@ -24,6 +24,9 @@
     <string name="about_dialog_confirm">Verstanden</string>
     <string name="settings_open">Einstellungen</string>
     <string name="settings_title">Einstellungen</string>
+    <string name="settings_section_sound">Ton</string>
+    <string name="settings_section_app_preferences">App-Einstellungen</string>
+    <string name="settings_close">Schließen</string>
     <string name="sound_settings_open">Benachrichtigungstöne</string>
     <string name="sound_settings_title">Benachrichtigungstöne</string>
     <string name="sound_focus_start">Ton bei Fokusbeginn</string>

@@ -24,6 +24,9 @@
     <string name="about_dialog_confirm">Entendido</string>
     <string name="settings_open">Ajustes</string>
     <string name="settings_title">Ajustes</string>
+    <string name="settings_section_sound">Sonido</string>
+    <string name="settings_section_app_preferences">Preferencias de la aplicación</string>
+    <string name="settings_close">Cerrar</string>
     <string name="sound_settings_open">Sonidos de notificación</string>
     <string name="sound_settings_title">Sonidos de notificación</string>
     <string name="sound_focus_start">Sonido al empezar el enfoque</string>

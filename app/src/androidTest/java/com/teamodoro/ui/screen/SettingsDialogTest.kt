@@ -72,9 +72,11 @@ class SettingsDialogTest {
         }
 
         assertEquals(0, composeRule.onAllNodesWithText("Українська").fetchSemanticsNodes().size)
-        composeRule.onNodeWithContentDescription("Settings").performClick()
-        composeRule.onNodeWithText("Settings").fetchSemanticsNode()
-        composeRule.onNodeWithText("Notification sounds").fetchSemanticsNode()
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        composeRule.onNodeWithContentDescription(context.getString(R.string.settings_open)).performClick()
+        composeRule.onNodeWithText(context.getString(R.string.settings_title)).fetchSemanticsNode()
+        composeRule.onNodeWithText(context.getString(R.string.settings_section_sound)).fetchSemanticsNode()
+        composeRule.onNodeWithText(context.getString(R.string.settings_section_app_preferences)).fetchSemanticsNode()
     }
 
     @Test
@@ -169,7 +171,7 @@ class SettingsDialogTest {
         }
 
         val languageTarget = composeRule.onNodeWithContentDescription("App language: $expectedValue")
-        languageTarget.fetchSemanticsNode()
+        languageTarget.performScrollTo().assertHasClickAction()
         composeRule.onNodeWithText(expectedValue).fetchSemanticsNode()
         composeRule.runOnIdle {
             val minimumHeightPx = with(composeRule.density) { 48.dp.toPx() }

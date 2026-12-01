@@ -24,6 +24,9 @@
     <string name="about_dialog_confirm">知道了</string>
     <string name="settings_open">设置</string>
     <string name="settings_title">设置</string>
+    <string name="settings_section_sound">声音</string>
+    <string name="settings_section_app_preferences">应用偏好设置</string>
+    <string name="settings_close">关闭</string>
     <string name="sound_settings_open">通知声音</string>
     <string name="sound_settings_title">通知声音</string>
     <string name="sound_focus_start">专注开始提示音</string>
