@@ -73,7 +73,8 @@ fun TimerScreen(
     onInvite: () -> Unit,
     currentLanguageTag: String?,
     supportedLanguages: List<LocaleManager.AppLanguage>,
-    onLanguageRowClick: () -> Unit,
+    onOpenSystemLanguageSettings: (() -> Unit)?,
+    onLanguageSelected: (String?) -> Unit,
     themeMode: ThemeMode,
     onThemeToggle: () -> Unit,
     onThemeSelected: (ThemeMode) -> Unit,
@@ -184,10 +185,8 @@ fun TimerScreen(
             currentLanguageTag = currentLanguageTag,
             supportedLanguages = supportedLanguages,
             onSoundSelected = onSoundSelected,
-            onLanguageClick = {
-                showSettings = false
-                onLanguageRowClick()
-            },
+            onOpenSystemLanguageSettings = onOpenSystemLanguageSettings,
+            onLanguageSelected = onLanguageSelected,
             onDismiss = { showSettings = false },
         )
     }
@@ -337,7 +336,8 @@ private fun TimerScreenWorkPreview() {
             onInvite = {},
             currentLanguageTag = null,
             supportedLanguages = emptyList(),
-            onLanguageRowClick = {},
+            onOpenSystemLanguageSettings = null,
+            onLanguageSelected = {},
             themeMode = ThemeMode.LIGHT,
             onThemeToggle = {},
             onThemeSelected = {},
@@ -367,7 +367,8 @@ private fun TimerScreenBreakPreview() {
             onInvite = {},
             currentLanguageTag = null,
             supportedLanguages = emptyList(),
-            onLanguageRowClick = {},
+            onOpenSystemLanguageSettings = null,
+            onLanguageSelected = {},
             themeMode = ThemeMode.DARK,
             onThemeToggle = {},
             onThemeSelected = {},
@@ -397,7 +398,8 @@ private fun TimerScreenShortPreview() {
             onInvite = {},
             currentLanguageTag = null,
             supportedLanguages = emptyList(),
-            onLanguageRowClick = {},
+            onOpenSystemLanguageSettings = null,
+            onLanguageSelected = {},
             themeMode = ThemeMode.LIGHT,
             onThemeToggle = {},
             onThemeSelected = {},
