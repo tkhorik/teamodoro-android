@@ -5,6 +5,9 @@
     <string name="timer_remaining">verbleibend</string>
     <string name="btn_notifications_start">Bei jeder Phase benachrichtigen</string>
     <string name="btn_notifications_stop">Benachrichtigungen stoppen</string>
+    <string name="notifications_blocked">Benachrichtigungen sind blockiert.</string>
+    <string name="retry_notifications">Erneut versuchen</string>
+    <string name="notification_settings">Benachrichtigungseinstellungen öffnen</string>
     <string name="settings_language_label">App-Sprache</string>
     <string name="settings_language_dialog_title">Sprache wählen</string>
     <string name="settings_language_system_default">Systemsprache</string>

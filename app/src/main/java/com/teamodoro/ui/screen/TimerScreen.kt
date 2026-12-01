@@ -34,6 +34,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -60,12 +61,13 @@ import com.teamodoro.domain.TimerPhase
 import com.teamodoro.domain.TimerState
 import com.teamodoro.domain.ThemeMode
 import com.teamodoro.locale.LocaleManager
+import com.teamodoro.ui.NotificationAccess
 import com.teamodoro.ui.SoundSettingsState
 import com.teamodoro.ui.theme.AppTheme
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
-fun TimerScreen(
+internal fun TimerScreen(
     state: TimerState,
     isTracking: Boolean,
     onStart: () -> Unit,
@@ -84,6 +86,8 @@ fun TimerScreen(
     focusTickEnabled: Boolean,
     onFocusTickToggle: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    notificationAccess: NotificationAccess = NotificationAccess.Allowed,
+    onNotificationSettings: () -> Unit = {},
 ) {
     var showAbout by rememberSaveable { mutableStateOf(false) }
     var showSettings by rememberSaveable { mutableStateOf(false) }
@@ -154,6 +158,8 @@ fun TimerScreen(
 
                     ControlButtons(
                         isTracking = isTracking,
+                        notificationAccess = notificationAccess,
+                        onNotificationSettings = onNotificationSettings,
                         onStart = onStart,
                         onStop = onStop,
                     )
@@ -262,19 +268,38 @@ private fun TimerRing(state: TimerState) {
 
 @Composable
 private fun ControlButtons(
+    notificationAccess: NotificationAccess,
+    onNotificationSettings: () -> Unit,
     isTracking: Boolean,
     onStart: () -> Unit,
     onStop: () -> Unit,
 ) {
     // The cycle runs whether or not this device is watching it, so these
     // buttons control the notifications and the tile, not the timer itself.
+    if (notificationAccess.showBlocked(isTracking)) {
+        Text(
+            text = stringResource(R.string.notifications_blocked),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+    }
     if (isTracking) {
         OutlinedButton(onClick = onStop) {
             Text(stringResource(R.string.btn_notifications_stop))
         }
     } else {
         Button(onClick = onStart) {
-            Text(stringResource(R.string.btn_notifications_start))
+            val label = when (notificationAccess) {
+                NotificationAccess.SettingsOnly -> R.string.notification_settings
+                NotificationAccess.Retry, NotificationAccess.RetryOrSettings -> R.string.retry_notifications
+                else -> R.string.btn_notifications_start
+            }
+            Text(stringResource(label))
+        }
+        if (notificationAccess == NotificationAccess.RetryOrSettings) {
+            TextButton(onClick = onNotificationSettings) {
+                Text(stringResource(R.string.notification_settings))
+            }
         }
     }
 }

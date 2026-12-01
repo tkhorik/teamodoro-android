@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
@@ -33,15 +34,23 @@ class MainActivity : AppCompatActivity() {
     private val themeViewModel: ThemeViewModel by viewModels()
     private val soundSettingsViewModel: SoundSettingsViewModel by viewModels()
 
+    private var notificationAccess by mutableStateOf(NotificationAccess.FirstRequest)
+    private val permissionHistory by lazy { getPreferences(MODE_PRIVATE) }
+
     private val notificationPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
-            // Proceed regardless — notifications are non-critical
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                if (granted || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) {
+                    permissionHistory.edit().putBoolean(KEY_NOTIFICATION_DECISION, true).apply()
+                }
+                notificationAccess = currentNotificationAccess()
+                if (granted && notificationAccess == NotificationAccess.Allowed) viewModel.startTimer()
+            }
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        requestNotificationPermissionIfNeeded()
+        notificationAccess = currentNotificationAccess()
 
         setContent {
             val state by viewModel.timerState.collectAsStateWithLifecycle()
@@ -57,7 +66,9 @@ class MainActivity : AppCompatActivity() {
                 TimerScreen(
                     state = state,
                     isTracking = isTracking,
-                    onStart = viewModel::startTimer,
+                    notificationAccess = notificationAccess,
+                    onStart = ::enableNotifications,
+                    onNotificationSettings = ::openNotificationSettings,
                     onStop = viewModel::stopTimer,
                     onInvite = { startActivity(invitationChooser(this)) },
                     currentLanguageTag = currentLanguageTag,
@@ -105,15 +116,43 @@ class MainActivity : AppCompatActivity() {
         // Settings screen opened from this Activity. The ViewModel survives a
         // configuration change, so refresh its selection label on return.
         viewModel.refreshCurrentLanguage()
+        notificationAccess = currentNotificationAccess()
     }
 
-    private fun requestNotificationPermissionIfNeeded() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-            != PackageManager.PERMISSION_GRANTED
-        ) {
-            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+    private fun currentNotificationAccess(): NotificationAccess {
+        val runtimePermission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        val permission = Manifest.permission.POST_NOTIFICATIONS
+        return NotificationAccess.resolve(
+            granted = if (runtimePermission) {
+                ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
+            } else null,
+            showRationale = runtimePermission && shouldShowRequestPermissionRationale(permission),
+            hadDecision = if (permissionHistory.contains(KEY_NOTIFICATION_DECISION)) {
+                permissionHistory.getBoolean(KEY_NOTIFICATION_DECISION, false)
+            } else null,
+        )
+    }
+
+    private fun enableNotifications() {
+        notificationAccess = currentNotificationAccess()
+        when (notificationAccess) {
+            NotificationAccess.Allowed -> viewModel.startTimer()
+            NotificationAccess.SettingsOnly -> openNotificationSettings()
+            else -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                // An upgraded install can already have a denial even without local history.
+                val knownDecision = notificationAccess == NotificationAccess.Retry
+                permissionHistory.edit().putBoolean(KEY_NOTIFICATION_DECISION, knownDecision).apply()
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
         }
+    }
+
+    private fun openNotificationSettings() {
+        startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
+    }
+
+    private companion object {
+        const val KEY_NOTIFICATION_DECISION = "notification_permission_decision_observed"
     }
 }
 
