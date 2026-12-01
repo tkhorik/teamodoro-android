@@ -27,6 +27,9 @@
     <string name="about_dialog_confirm">Compris</string>
     <string name="settings_open">Paramètres</string>
     <string name="settings_title">Paramètres</string>
+    <string name="settings_section_sound">Son</string>
+    <string name="settings_section_app_preferences">Préférences de l’application</string>
+    <string name="settings_close">Fermer</string>
     <string name="sound_settings_open">Sons de notification</string>
     <string name="sound_settings_title">Sons de notification</string>
     <string name="sound_focus_start">Son de début de concentration</string>

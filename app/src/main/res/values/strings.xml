@@ -31,6 +31,9 @@
     <string name="about_dialog_confirm">Got it</string>
     <string name="settings_open">Settings</string>
     <string name="settings_title">Settings</string>
+    <string name="settings_section_sound">Sound</string>
+    <string name="settings_section_app_preferences">App preferences</string>
+    <string name="settings_close">Close</string>
     <string name="sound_settings_open">Notification sounds</string>
     <string name="sound_settings_title">Notification sounds</string>
     <string name="sound_focus_start">Focus start sound</string>

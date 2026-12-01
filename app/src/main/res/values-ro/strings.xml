@@ -27,6 +27,9 @@
     <string name="about_dialog_confirm">Am înțeles</string>
     <string name="settings_open">Setări</string>
     <string name="settings_title">Setări</string>
+    <string name="settings_section_sound">Sunet</string>
+    <string name="settings_section_app_preferences">Preferințele aplicației</string>
+    <string name="settings_close">Închide</string>
     <string name="sound_settings_open">Sunete de notificare</string>
     <string name="sound_settings_title">Sunete de notificare</string>
     <string name="sound_focus_start">Sunet la începutul concentrării</string>

@@ -27,6 +27,9 @@
     <string name="about_dialog_confirm">Понятно</string>
     <string name="settings_open">Настройки</string>
     <string name="settings_title">Настройки</string>
+    <string name="settings_section_sound">Звук</string>
+    <string name="settings_section_app_preferences">Настройки приложения</string>
+    <string name="settings_close">Закрыть</string>
     <string name="sound_settings_open">Звуки уведомлений</string>
     <string name="sound_settings_title">Звуки уведомлений</string>
     <string name="sound_focus_start">Звук начала фокуса</string>

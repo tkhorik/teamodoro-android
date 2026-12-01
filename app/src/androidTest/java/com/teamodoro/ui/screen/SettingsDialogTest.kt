@@ -44,6 +44,19 @@ class SettingsDialogTest {
     )
 
     @Test
+    fun timerScreenOpensSettingsWithoutMainScreenLanguageControl() {
+        composeRule.setContent {
+            TestTimer(currentTag = "uk")
+        }
+
+        composeRule.onNodeWithText("Українська").assertDoesNotExist()
+        settingsButton.performClick()
+        composeRule.onNodeWithText(context.getString(R.string.settings_title)).fetchSemanticsNode()
+        composeRule.onNodeWithText(context.getString(R.string.settings_section_sound)).fetchSemanticsNode()
+        composeRule.onNodeWithText(context.getString(R.string.settings_section_app_preferences)).fetchSemanticsNode()
+    }
+
+    @Test
     fun appearanceShowsSavedModeAndAppliesEachChoiceOnce() {
         val current = mutableStateOf(ThemeMode.SYSTEM)
         val selections = mutableListOf<ThemeMode>()

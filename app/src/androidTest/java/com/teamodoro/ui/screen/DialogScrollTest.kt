@@ -31,7 +31,7 @@ class DialogScrollTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
 
     @Test
-    fun settingsScrollsToLanguageWithoutMovingTitleOrOk() {
+    fun settingsScrollsToLanguageWithoutMovingTitleOrClose() {
         var clicks = 0
         // A long ringtone title forces overflow independently of the test device's height.
         val sound = SoundChoiceUi(TransitionSound.Custom("content://sounds/1"), "Chime\n".repeat(100))
@@ -57,7 +57,7 @@ class DialogScrollTest {
         row.assertIsNotDisplayed()
         row.performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(context.getString(R.string.settings_title)).assertIsDisplayed()
-        compose.onNodeWithText(context.getString(android.R.string.ok)).assertIsDisplayed()
+        compose.onNodeWithText(context.getString(R.string.settings_close)).assertIsDisplayed()
         compose.runOnIdle { assertEquals(0, clicks) }
         row.performTouchInput { click() }
         compose.runOnIdle { assertEquals(1, clicks) }
