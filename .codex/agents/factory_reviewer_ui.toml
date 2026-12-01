@@ -1,6 +1,6 @@
 name = "factory_reviewer_ui"
 description = "Factory review lens for visible Compose design consistency."
-model = "gpt-6.1-terra"
+model = "gpt-6-luna"
 model_reasoning_effort = "low"
 sandbox_mode = "workspace-write"
 developer_instructions = '''

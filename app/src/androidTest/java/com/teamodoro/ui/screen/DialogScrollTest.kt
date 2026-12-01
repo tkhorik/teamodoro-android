@@ -45,7 +45,8 @@ class DialogScrollTest {
                 currentLanguageTag = null,
                 supportedLanguages = emptyList(),
                 onSoundSelected = { _, _ -> },
-                onLanguageClick = { clicks++ },
+                onOpenSystemLanguageSettings = { clicks++ },
+                onLanguageSelected = {},
                 onDismiss = {},
             )
         }

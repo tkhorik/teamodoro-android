@@ -63,7 +63,8 @@ fun SettingsDialog(
     currentLanguageTag: String?,
     supportedLanguages: List<LocaleManager.AppLanguage>,
     onSoundSelected: (SoundEvent, TransitionSound) -> Unit,
-    onLanguageClick: () -> Unit,
+    onOpenSystemLanguageSettings: (() -> Unit)?,
+    onLanguageSelected: (String?) -> Unit,
     onDismiss: () -> Unit,
 ) {
     var pendingEvent by rememberSaveable { mutableStateOf<SoundEvent?>(null) }
@@ -144,6 +145,20 @@ fun SettingsDialog(
         return
     }
 
+    var choosingLanguage by rememberSaveable { mutableStateOf(false) }
+    if (choosingLanguage) {
+        LanguagePickerDialog(
+            languages = supportedLanguages,
+            currentTag = currentLanguageTag,
+            onLanguageSelected = { tag ->
+                choosingLanguage = false
+                onLanguageSelected(tag)
+            },
+            onDismiss = { choosingLanguage = false },
+        )
+        return
+    }
+
     val languageLabel = stringResource(R.string.settings_language_label)
     val languageValue = resolveLanguageLabel(currentLanguageTag, supportedLanguages)
         ?: stringResource(R.string.settings_language_system_default)
@@ -177,7 +192,11 @@ fun SettingsDialog(
                     text = stringResource(R.string.settings_section_app_preferences),
                     modifier = Modifier.padding(top = 12.dp),
                 )
-                SettingsRow(languageLabel, languageValue, onClick = onLanguageClick)
+                SettingsRow(
+                    label = languageLabel,
+                    value = languageValue,
+                    onClick = onOpenSystemLanguageSettings ?: { choosingLanguage = true },
+                )
                 SettingsRow(
                     label = stringResource(R.string.settings_appearance_label),
                     value = stringResource(themeMode.labelRes()),
@@ -344,7 +363,8 @@ private fun SettingsUkrainianLanguagePreview() {
             currentLanguageTag = "uk",
             supportedLanguages = listOf(LocaleManager.AppLanguage(tag = "uk", displayName = "Українська")),
             onSoundSelected = { _, _ -> },
-            onLanguageClick = {},
+            onOpenSystemLanguageSettings = null,
+            onLanguageSelected = {},
             onDismiss = {},
         )
     }
@@ -366,7 +386,8 @@ private fun SettingsSpanishSystemDefaultPreview() {
             currentLanguageTag = null,
             supportedLanguages = emptyList(),
             onSoundSelected = { _, _ -> },
-            onLanguageClick = {},
+            onOpenSystemLanguageSettings = null,
+            onLanguageSelected = {},
             onDismiss = {},
         )
     }

@@ -6,18 +6,17 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.teamodoro.R
-import com.teamodoro.ui.screen.LanguagePickerDialog
 import com.teamodoro.ui.screen.TimerScreen
 import com.teamodoro.ui.theme.AppTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -33,15 +32,23 @@ class MainActivity : AppCompatActivity() {
     private val themeViewModel: ThemeViewModel by viewModels()
     private val soundSettingsViewModel: SoundSettingsViewModel by viewModels()
 
+    private var notificationAccess by mutableStateOf(NotificationAccess.FirstRequest)
+    private val permissionHistory by lazy { getPreferences(MODE_PRIVATE) }
+
     private val notificationPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) {
-            // Proceed regardless — notifications are non-critical
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                if (granted || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) {
+                    permissionHistory.edit().putBoolean(KEY_NOTIFICATION_DECISION, true).apply()
+                }
+                notificationAccess = currentNotificationAccess()
+                if (granted && notificationAccess == NotificationAccess.Allowed) viewModel.startTimer()
+            }
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        requestNotificationPermissionIfNeeded()
+        notificationAccess = currentNotificationAccess()
 
         setContent {
             val state by viewModel.timerState.collectAsStateWithLifecycle()
@@ -51,28 +58,22 @@ class MainActivity : AppCompatActivity() {
             val soundSettings by soundSettingsViewModel.state.collectAsStateWithLifecycle()
             val schedule by soundSettingsViewModel.schedule.collectAsStateWithLifecycle()
             val focusTickEnabled by soundSettingsViewModel.focusTickEnabled.collectAsStateWithLifecycle()
-            var showLanguageDialog by remember { mutableStateOf(false) }
 
             AppTheme(phase = state.phase, themeMode = themeMode) {
                 TimerScreen(
                     state = state,
                     isTracking = isTracking,
-                    onStart = viewModel::startTimer,
+                    notificationAccess = notificationAccess,
+                    onStart = ::enableNotifications,
+                    onNotificationSettings = ::openNotificationSettings,
                     onStop = viewModel::stopTimer,
                     onInvite = { startActivity(invitationChooser(this)) },
                     currentLanguageTag = currentLanguageTag,
                     supportedLanguages = viewModel.supportedLanguages,
-                    onLanguageRowClick = {
-                        // API 33+: the OS has its own per-app language screen — prefer
-                        // it, since it also covers other locale-aware apps at once.
-                        // Below that there is no such screen, so fall back to an
-                        // in-app picker backed by AppCompatDelegate.
-                        if (viewModel.systemLanguagePickerAvailable) {
-                            startActivity(viewModel.systemLanguageSettingsIntent())
-                        } else {
-                            showLanguageDialog = true
-                        }
-                    },
+                    onOpenSystemLanguageSettings = if (viewModel.systemLanguagePickerAvailable) {
+                        { startActivity(viewModel.systemLanguageSettingsIntent()) }
+                    } else null,
+                    onLanguageSelected = viewModel::setLanguage,
                     themeMode = themeMode,
                     onThemeSelected = themeViewModel::setThemeMode,
                     onThemeToggle = themeViewModel::toggleTheme,
@@ -83,18 +84,6 @@ class MainActivity : AppCompatActivity() {
                     focusTickEnabled = focusTickEnabled,
                     onFocusTickToggle = soundSettingsViewModel::setFocusTickEnabled,
                 )
-
-                if (showLanguageDialog) {
-                    LanguagePickerDialog(
-                        languages = viewModel.supportedLanguages,
-                        currentTag = currentLanguageTag,
-                        onLanguageSelected = { tag ->
-                            viewModel.setLanguage(tag)
-                            showLanguageDialog = false
-                        },
-                        onDismiss = { showLanguageDialog = false },
-                    )
-                }
             }
         }
     }
@@ -105,15 +94,43 @@ class MainActivity : AppCompatActivity() {
         // Settings screen opened from this Activity. The ViewModel survives a
         // configuration change, so refresh its selection label on return.
         viewModel.refreshCurrentLanguage()
+        notificationAccess = currentNotificationAccess()
     }
 
-    private fun requestNotificationPermissionIfNeeded() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-            != PackageManager.PERMISSION_GRANTED
-        ) {
-            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+    private fun currentNotificationAccess(): NotificationAccess {
+        val runtimePermission = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        val permission = Manifest.permission.POST_NOTIFICATIONS
+        return NotificationAccess.resolve(
+            granted = if (runtimePermission) {
+                ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
+            } else null,
+            showRationale = runtimePermission && shouldShowRequestPermissionRationale(permission),
+            hadDecision = if (permissionHistory.contains(KEY_NOTIFICATION_DECISION)) {
+                permissionHistory.getBoolean(KEY_NOTIFICATION_DECISION, false)
+            } else null,
+        )
+    }
+
+    private fun enableNotifications() {
+        notificationAccess = currentNotificationAccess()
+        when (notificationAccess) {
+            NotificationAccess.Allowed -> viewModel.startTimer()
+            NotificationAccess.SettingsOnly -> openNotificationSettings()
+            else -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                // An upgraded install can already have a denial even without local history.
+                val knownDecision = notificationAccess == NotificationAccess.Retry
+                permissionHistory.edit().putBoolean(KEY_NOTIFICATION_DECISION, knownDecision).apply()
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
         }
+    }
+
+    private fun openNotificationSettings() {
+        startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
+    }
+
+    private companion object {
+        const val KEY_NOTIFICATION_DECISION = "notification_permission_decision_observed"
     }
 }
 

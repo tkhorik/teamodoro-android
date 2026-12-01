@@ -23,7 +23,7 @@ import com.teamodoro.locale.LocaleManager
 /**
  * In-app language override picker for API 26-32, which have no system Settings
  * screen of their own for this (see [com.teamodoro.locale.LocaleManager] and
- * MainActivity for where this is only shown below API 33).
+ * [SettingsDialog] for the in-app return destination).
  */
 @Composable
 fun LanguagePickerDialog(

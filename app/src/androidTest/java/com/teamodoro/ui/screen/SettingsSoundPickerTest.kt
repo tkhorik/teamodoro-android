@@ -176,7 +176,8 @@ class SettingsSoundPickerTest {
                                 SoundEvent.FOCUS_END -> state.copy(focusEnd = choice)
                             }
                         },
-                        onLanguageClick = {},
+                        onOpenSystemLanguageSettings = null,
+                        onLanguageSelected = {},
                         onDismiss = {},
                     )
                 }

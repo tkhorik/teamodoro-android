@@ -8,6 +8,9 @@
     <string name="timer_remaining">remaining</string>
     <string name="btn_notifications_start">Notify me at each phase</string>
     <string name="btn_notifications_stop">Stop notifications</string>
+    <string name="notifications_blocked">Notifications are blocked.</string>
+    <string name="retry_notifications">Try again</string>
+    <string name="notification_settings">Open notification settings</string>
     <string name="settings_language_label">App language</string>
     <string name="settings_language_dialog_title">Choose language</string>
     <string name="settings_language_system_default">System default</string>

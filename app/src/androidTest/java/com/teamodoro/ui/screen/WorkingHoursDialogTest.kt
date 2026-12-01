@@ -65,7 +65,8 @@ class WorkingHoursDialogTest {
                     currentLanguageTag = null,
                     supportedLanguages = emptyList(),
                     onSoundSelected = { _, _ -> },
-                    onLanguageClick = {},
+                    onOpenSystemLanguageSettings = {},
+                    onLanguageSelected = {},
                     onDismiss = { showing.value = false },
                 )
             }

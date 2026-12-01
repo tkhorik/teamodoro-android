@@ -5,6 +5,9 @@
     <string name="timer_remaining">剩余</string>
     <string name="btn_notifications_start">每个阶段都提醒我</string>
     <string name="btn_notifications_stop">停止提醒</string>
+    <string name="notifications_blocked">通知已被阻止。</string>
+    <string name="retry_notifications">重试</string>
+    <string name="notification_settings">打开通知设置</string>
     <string name="settings_language_label">应用语言</string>
     <string name="settings_language_dialog_title">选择语言</string>
     <string name="settings_language_system_default">系统默认</string>
