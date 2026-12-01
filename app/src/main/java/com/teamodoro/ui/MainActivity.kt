@@ -12,13 +12,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.teamodoro.R
-import com.teamodoro.ui.screen.LanguagePickerDialog
 import com.teamodoro.ui.screen.TimerScreen
 import com.teamodoro.ui.theme.AppTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -60,7 +56,6 @@ class MainActivity : AppCompatActivity() {
             val soundSettings by soundSettingsViewModel.state.collectAsStateWithLifecycle()
             val schedule by soundSettingsViewModel.schedule.collectAsStateWithLifecycle()
             val focusTickEnabled by soundSettingsViewModel.focusTickEnabled.collectAsStateWithLifecycle()
-            var showLanguageDialog by remember { mutableStateOf(false) }
 
             AppTheme(phase = state.phase, themeMode = themeMode) {
                 TimerScreen(
@@ -73,17 +68,10 @@ class MainActivity : AppCompatActivity() {
                     onInvite = { startActivity(invitationChooser(this)) },
                     currentLanguageTag = currentLanguageTag,
                     supportedLanguages = viewModel.supportedLanguages,
-                    onLanguageRowClick = {
-                        // API 33+: the OS has its own per-app language screen — prefer
-                        // it, since it also covers other locale-aware apps at once.
-                        // Below that there is no such screen, so fall back to an
-                        // in-app picker backed by AppCompatDelegate.
-                        if (viewModel.systemLanguagePickerAvailable) {
-                            startActivity(viewModel.systemLanguageSettingsIntent())
-                        } else {
-                            showLanguageDialog = true
-                        }
-                    },
+                    onOpenSystemLanguageSettings = if (viewModel.systemLanguagePickerAvailable) {
+                        { startActivity(viewModel.systemLanguageSettingsIntent()) }
+                    } else null,
+                    onLanguageSelected = viewModel::setLanguage,
                     themeMode = themeMode,
                     onThemeSelected = themeViewModel::setThemeMode,
                     onThemeToggle = themeViewModel::toggleTheme,
@@ -94,18 +82,6 @@ class MainActivity : AppCompatActivity() {
                     focusTickEnabled = focusTickEnabled,
                     onFocusTickToggle = soundSettingsViewModel::setFocusTickEnabled,
                 )
-
-                if (showLanguageDialog) {
-                    LanguagePickerDialog(
-                        languages = viewModel.supportedLanguages,
-                        currentTag = currentLanguageTag,
-                        onLanguageSelected = { tag ->
-                            viewModel.setLanguage(tag)
-                            showLanguageDialog = false
-                        },
-                        onDismiss = { showLanguageDialog = false },
-                    )
-                }
             }
         }
     }
