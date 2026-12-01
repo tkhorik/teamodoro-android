@@ -10,9 +10,9 @@ import android.content.Intent
 import android.os.Build
 import android.text.format.DateFormat
 import android.widget.RemoteViews
+import androidx.core.content.ContextCompat
 import com.teamodoro.R
 import com.teamodoro.domain.TimerPhase
-import com.teamodoro.locale.LocaleManager
 import com.teamodoro.ui.MainActivity
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.Date
@@ -22,7 +22,6 @@ import javax.inject.Inject
 class PhaseWidgetProvider : AppWidgetProvider() {
 
     @Inject lateinit var updater: PhaseWidgetUpdater
-    @Inject lateinit var localeManager: LocaleManager
 
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
@@ -54,7 +53,7 @@ class PhaseWidgetProvider : AppWidgetProvider() {
     }
 
     private fun views(context: Context, phase: TimerPhase, endsAt: Long): RemoteViews {
-        val localized = localeManager.localizedContext()
+        val localized = ContextCompat.getContextForLanguage(context)
         val focus = phase == TimerPhase.WORK
         val phaseLabel = if (focus) R.string.phase_focus else R.string.phase_break
         val background = if (focus) R.drawable.widget_focus else R.drawable.widget_break
