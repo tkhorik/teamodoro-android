@@ -2,6 +2,7 @@
 <resources>
     <string name="phase_focus">Concentrare</string>
     <string name="phase_break">Pauză</string>
+    <string name="widget_until">Până la %1$s</string>
     <string name="timer_remaining">rămas</string>
     <string name="btn_notifications_start">Notifică-mă la fiecare fază</string>
     <string name="btn_notifications_stop">Oprește notificările</string>

@@ -5,6 +5,7 @@
     <string name="tile_label" translatable="false">Teamodoro</string>
     <string name="phase_focus">Focus</string>
     <string name="phase_break">Break</string>
+    <string name="widget_until">Until %1$s</string>
     <string name="timer_remaining">remaining</string>
     <string name="btn_notifications_start">Notify me at each phase</string>
     <string name="btn_notifications_stop">Stop notifications</string>
