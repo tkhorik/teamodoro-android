@@ -2,6 +2,7 @@
 <resources>
     <string name="phase_focus">專注</string>
     <string name="phase_break">休息</string>
+    <string name="widget_until">至 %1$s</string>
     <string name="timer_remaining">剩餘</string>
     <string name="btn_notifications_start">每個階段都提醒我</string>
     <string name="btn_notifications_stop">停止提醒</string>
