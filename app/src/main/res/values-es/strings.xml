@@ -5,6 +5,9 @@
     <string name="timer_remaining">restante</string>
     <string name="btn_notifications_start">Avisarme en cada fase</string>
     <string name="btn_notifications_stop">Detener avisos</string>
+    <string name="notifications_blocked">Las notificaciones están bloqueadas.</string>
+    <string name="retry_notifications">Volver a intentar</string>
+    <string name="notification_settings">Abrir ajustes de notificaciones</string>
     <string name="settings_language_label">Idioma de la app</string>
     <string name="settings_language_dialog_title">Elegir idioma</string>
     <string name="settings_language_system_default">Idioma del sistema</string>

@@ -5,6 +5,9 @@
     <string name="timer_remaining">залишилось</string>
     <string name="btn_notifications_start">Сповіщати про кожну фазу</string>
     <string name="btn_notifications_stop">Зупинити сповіщення</string>
+    <string name="notifications_blocked">Сповіщення заблоковано.</string>
+    <string name="retry_notifications">Спробувати ще раз</string>
+    <string name="notification_settings">Відкрити налаштування сповіщень</string>
     <string name="settings_language_label">Мова додатка</string>
     <string name="settings_language_dialog_title">Виберіть мову</string>
     <string name="settings_language_system_default">Мова системи</string>
